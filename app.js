@@ -115,7 +115,6 @@
   const realStageVideo = document.getElementById("realStageVideo");
   const realStageSrc = document.getElementById("realStageSrc");
   const realStageTitle = document.getElementById("realStageTitle");
-  const realStageDesc = document.getElementById("realStageDesc");
 
   if (realSidebar && realStageVideo && D.realShowcase) {
     let activeRealId = D.realShowcase[0].items[0].id;
@@ -132,7 +131,6 @@
         realStageVideo.play().catch(() => {});
       }
       if (realStageTitle) realStageTitle.textContent = item.fullTitle;
-      if (realStageDesc) realStageDesc.textContent = item.desc;
     }
 
     D.realShowcase.forEach((grp) => {
