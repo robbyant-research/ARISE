@@ -19,19 +19,26 @@
     p, small { margin: 0; color: var(--muted); font-size: .85rem; }
     button, section { background: white; border: 1px solid var(--border); border-radius: 12px; }
     button { padding: 7px 16px; color: var(--body); font-size: .9rem; }
-    button:disabled { opacity: .55; cursor: wait; }
+    button:disabled { opacity: .55; cursor: default; }
     button:hover { border-color: var(--teal-mid); }
     #totals { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; margin: 22px 0 16px; }
     #totals button { text-align: left; padding: 16px 20px; }
-    #totals button[aria-pressed="true"] { background: var(--teal-soft); border-color: var(--teal); color: var(--teal); }
+    button[aria-pressed="true"] { background: var(--teal-soft); border-color: var(--teal); color: var(--teal); }
     b { display: block; font-size: clamp(1.35rem,3vw,2rem); margin-top: 8px; overflow-wrap: anywhere; }
     [aria-pressed="true"] b { color: inherit; }
     section { padding: 24px; }
-    #chart { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); margin: 24px 0 12px; }
-    .day { text-align: center; font-size: .82rem; }
+    .row { flex-wrap: wrap; }
+    #ranges { display: flex; flex-wrap: wrap; gap: 4px; }
+    #ranges button { padding: 6px 10px; font-size: .82rem; border-radius: 8px; }
+    #period { margin-top: 14px; }
+    #chart { display: flex; overflow-x: auto; margin: 16px 0 12px; padding-bottom: 6px; }
+    #history { margin-bottom: 12px; }
+    #history[hidden] { display: none; }
+    #history button { padding: 5px 12px; font-size: .82rem; }
+    .day { flex: 1 0 52px; text-align: center; font-size: .82rem; }
     .day div { height: 168px; display: flex; flex-direction: column; align-items: center; justify-content: end; border-bottom: 1px solid var(--border); margin-bottom: 8px; }
     .day i { width: 48%; max-width: 48px; border-radius: 4px 4px 0 0; background: var(--teal); margin-top: 6px; }
-    .day:last-child { font-weight: 700; color: var(--teal); }
+    .day.today { font-weight: 700; color: var(--teal); }
     footer { margin: 20px 0; }
     footer p+p { margin-top: 6px; }
     @media (max-width: 650px) {
@@ -39,7 +46,9 @@
       #totals { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
       #totals button, section { padding: 14px 10px; }
       .day { font-size: .72rem; }
-      .row { flex-wrap: wrap; }
+      #ranges { width: 100%; }
+      #ranges button { flex: auto; padding: 7px 3px; }
+      .day { flex-basis: calc(100% / 7); }
     }
   </style>
 </head>
@@ -55,8 +64,21 @@
       <button data-key="demo" aria-pressed="false">Demo 播放<b>—</b></button>
     </div>
     <section>
-      <div class="row"><h2 id="metric">主页访问</h2><small>近 7 天 · 北京时间</small></div>
-      <div id="chart" aria-live="polite"></div>
+      <div class="row">
+        <h2 id="metric">主页访问</h2>
+        <div id="ranges" role="group" aria-label="时间范围">
+          <button data-days="7" aria-pressed="true">近 7 天</button>
+          <button data-days="30" aria-pressed="false">近 30 天</button>
+          <button data-days="90" aria-pressed="false">近 90 天</button>
+          <button data-days="0" aria-pressed="false">全部历史</button>
+        </div>
+      </div>
+      <p id="period" role="status"></p>
+      <div id="chart" tabindex="0" role="region" aria-label="每日次数"></div>
+      <div id="history" class="row" hidden>
+        <button id="older">更早</button>
+        <button id="newer">更近</button>
+      </div>
       <p id="note"></p>
     </section>
     <footer>
