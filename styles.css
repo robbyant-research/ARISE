@@ -411,13 +411,13 @@ code {
   color: var(--ink);
 }
 
-/* ── Real-World Zero-Shot ── */
+/* ── Real-World Demonstrations ── */
 .real-grid {
   max-width: var(--medium);
   margin: 0 auto;
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 28px;
+  gap: 32px 28px;
 }
 
 .media-frame {
@@ -426,40 +426,13 @@ code {
   overflow: hidden;
   border: 1px solid var(--border);
   background: #0f172a;
-}
-
-.media-frame.wide {
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9;
 }
 
 .media-frame video {
   width: 100%;
   height: 100%;
   object-fit: cover;
-}
-
-.pip-inset {
-  position: absolute;
-  bottom: 12px;
-  right: 12px;
-  width: 28%;
-  border-radius: 9px;
-  overflow: hidden;
-  border: 2px solid rgba(255, 255, 255, 0.92);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
-}
-
-.pip-label {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  background: rgba(15, 23, 42, 0.7);
-  color: #fff;
-  font-size: 0.65rem;
-  font-weight: 600;
-  text-align: center;
-  padding: 2px 4px;
 }
 
 .media-meta {
@@ -483,6 +456,12 @@ code {
   font-size: 0.84rem;
   font-weight: 600;
   color: var(--teal);
+}
+
+.media-tag {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--muted);
 }
 
 /* ── Pill Tabs (Centered) ── */
@@ -520,61 +499,6 @@ code {
   background: #fff;
   color: var(--ink);
   box-shadow: var(--shadow-xs);
-}
-
-/* ── Simulation Gallery (Clean 3-Col) ── */
-.sim-grid {
-  max-width: var(--medium);
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
-}
-
-.sim-card {
-  cursor: pointer;
-}
-
-.sim-media {
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  border: 1px solid var(--border);
-  aspect-ratio: 4 / 3;
-  background: #0f172a;
-  transition: transform 0.18s ease, box-shadow 0.18s ease;
-}
-
-.sim-card:hover .sim-media {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-sm);
-}
-
-.sim-media video {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.sim-caption {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px;
-  margin-top: 10px;
-  padding: 0 2px;
-}
-
-.sim-title {
-  font-family: var(--font-display);
-  font-size: 0.92rem;
-  font-weight: 600;
-  color: var(--ink);
-}
-
-.sim-bench {
-  font-size: 0.76rem;
-  color: var(--muted);
-  white-space: nowrap;
 }
 
 /* ── Quantitative Results (Spacious Vertical Blocks) ── */
@@ -991,9 +915,6 @@ code {
   .abl-summary-row {
     grid-template-columns: 1fr;
   }
-  .sim-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
 }
 
 @media (max-width: 640px) {
@@ -1013,7 +934,6 @@ code {
     align-items: flex-start;
   }
   .nav-links.open { display: flex; }
-  .sim-grid { grid-template-columns: 1fr; }
   .bench-stage { padding: 20px; }
   .zs-compare { grid-template-columns: 1fr; }
 }

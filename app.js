@@ -62,9 +62,7 @@
     heroVideo.addEventListener("timeupdate", () => updateActiveChapter(heroVideo.currentTime));
   }
 
-  // ── 3. Simulation Rollouts + Lightbox ──────────────────────────────────────
-  const simGrid = document.getElementById("simGrid");
-  const simFilterTabs = document.getElementById("simFilterTabs");
+  // ── 3. Lightbox & Auto-Play Videos in Viewport ─────────────────────────────
   const lightbox = document.getElementById("lightbox");
   const lightboxContent = document.getElementById("lightboxContent");
   const lightboxCaption = document.getElementById("lightboxCaption");
@@ -110,48 +108,7 @@
     { threshold: 0.25 }
   );
 
-  function observeAutoplayVideos() {
-    document.querySelectorAll("video.autoplay-video").forEach((v) => videoAutoObserver.observe(v));
-  }
-
-  function renderSimGallery(filter) {
-    simGrid.innerHTML = "";
-    const items = D.simGallery.filter((x) => filter === "all" || x.benchmark === filter);
-    items.forEach((item) => {
-      const card = document.createElement("div");
-      card.className = "sim-card";
-      card.innerHTML = `
-        <div class="sim-media" title="Click to enlarge">
-          <video class="autoplay-video" muted loop playsinline preload="metadata">
-            <source src="${item.video}" type="video/mp4" />
-          </video>
-        </div>
-        <div class="sim-caption">
-          <span class="sim-title">${item.title}</span>
-          <span class="sim-bench">${item.benchLabel}</span>
-        </div>
-      `;
-      card.addEventListener("click", () => {
-        openLightbox(
-          `<video src="${item.video}" controls autoplay loop playsinline></video>`,
-          `${item.title} — ${item.benchLabel} (${item.policy})`
-        );
-      });
-      simGrid.appendChild(card);
-    });
-    observeAutoplayVideos();
-  }
-
-  simFilterTabs.querySelectorAll(".pill-tab").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      simFilterTabs.querySelectorAll(".pill-tab").forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      renderSimGallery(btn.dataset.filter);
-    });
-  });
-
-  renderSimGallery("all");
-  observeAutoplayVideos();
+  document.querySelectorAll("video.autoplay-video").forEach((v) => videoAutoObserver.observe(v));
 
   // ── 5. Benchmark & Zero-Shot Switcher ──────────────────────────────────────
   const benchTabs = document.getElementById("benchTabs");

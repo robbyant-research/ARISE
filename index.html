@@ -23,7 +23,6 @@
       <nav class="nav-links" id="navLinks">
         <a href="#overview">Overview</a>
         <a href="#real-world">Real World</a>
-        <a href="#simulation">Simulation</a>
         <a href="#results">Results</a>
         <a href="#bibtex">BibTeX</a>
       </nav>
@@ -133,22 +132,18 @@
   <section class="section" id="real-world">
     <div class="container">
       <div class="section-head">
-        <h2 class="section-title">Real-World Zero-Shot</h2>
+        <h2 class="section-title">Real-World Demonstrations</h2>
         <p class="section-desc">
-          The simulation-evolved skill tree transfers directly to dual-arm Franka FR3 without real-world tuning, achieving <strong>10/10</strong> success (vs. <strong>3/10</strong> direct VLM control).
+          The simulation-evolved skill tree transfers zero-shot to a physical dual-arm Franka FR3 without real-world tuning, achieving <strong>10/10</strong> across <em>Hang Mug</em> (5/5) and <em>Fold Clothes</em> (5/5) vs. <strong>3/10</strong> for direct VLM control, alongside additional tabletop tasks.
         </p>
       </div>
 
       <div class="real-grid">
         <div class="media-item">
-          <div class="media-frame wide">
+          <div class="media-frame">
             <video class="autoplay-video" muted loop playsinline controls preload="metadata" poster="assets/videos/real_hang_mug.jpg">
               <source src="assets/videos/real_hang_mug.mp4" type="video/mp4" />
             </video>
-            <div class="pip-inset">
-              <img src="assets/figures/real_hang_mug_wrist.jpg" alt="Active right wrist camera view" />
-              <div class="pip-label">Active R-Wrist</div>
-            </div>
           </div>
           <div class="media-meta">
             <span class="media-title">Hang Mug on Rack</span>
@@ -157,7 +152,7 @@
         </div>
 
         <div class="media-item">
-          <div class="media-frame wide">
+          <div class="media-frame">
             <video class="autoplay-video" muted loop playsinline controls preload="metadata" poster="assets/videos/real_fold_clothes.jpg">
               <source src="assets/videos/real_fold_clothes.mp4" type="video/mp4" />
             </video>
@@ -167,39 +162,41 @@
             <span class="media-score">5 / 5</span>
           </div>
         </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- Section 4: Simulation Rollouts -->
-  <section class="section" id="simulation">
-    <div class="container">
-      <div class="section-head">
-        <h2 class="section-title">Simulation Rollouts</h2>
-        <p class="section-desc">
-          Representative rollouts across RoboTwin 2.0 Hard (π₀.₅ + ARISE) and RoboDojo (InternW0-Δ + ARISE). Click any video to enlarge.
-        </p>
-      </div>
+        <div class="media-item">
+          <div class="media-frame">
+            <video class="autoplay-video" muted loop playsinline controls preload="metadata" poster="assets/videos/real_stack_bowls.jpg">
+              <source src="assets/videos/real_stack_bowls.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="media-meta">
+            <span class="media-title">Stack Bowls</span>
+            <span class="media-tag">Zero-Shot</span>
+          </div>
+        </div>
 
-      <div class="tabs-center">
-        <div class="pill-tabs" id="simFilterTabs">
-          <button class="pill-tab active" data-filter="all">All</button>
-          <button class="pill-tab" data-filter="robotwin">RoboTwin 2.0 Hard</button>
-          <button class="pill-tab" data-filter="robodojo">RoboDojo</button>
+        <div class="media-item">
+          <div class="media-frame">
+            <video class="autoplay-video" muted loop playsinline controls preload="metadata" poster="assets/videos/real_pour_sand.jpg">
+              <source src="assets/videos/real_pour_sand.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="media-meta">
+            <span class="media-title">Pour Granular Sand</span>
+            <span class="media-tag">Zero-Shot</span>
+          </div>
         </div>
       </div>
-
-      <div class="sim-grid" id="simGrid"></div>
     </div>
   </section>
 
-  <!-- Section 5: Quantitative Results -->
+  <!-- Section 3: Simulation & Quantitative Results -->
   <section class="section" id="results">
     <div class="container">
       <div class="section-head">
-        <h2 class="section-title">Quantitative Results</h2>
+        <h2 class="section-title">Simulation Results</h2>
         <p class="section-desc">
-          Evaluated across 92 simulated tasks (920 disjoint test episodes), zero-shot cross-policy transfer, and component ablations.
+          Quantitative evaluation across 92 simulated tasks (920 disjoint test episodes), zero-shot cross-policy transfer, and component ablations.
         </p>
       </div>
 
