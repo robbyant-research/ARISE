@@ -6,40 +6,35 @@
   <title>ARISE: Rehearsing Robot Actions with a Self-Evolving Stage-Structured Skill Tree</title>
   <meta name="description" content="ARISE inspects and revises proposed robot action trajectories before execution via online VLM rehearsal guided by a self-evolving stage-structured skill tree." />
   <meta property="og:title" content="ARISE: Rehearsing Robot Actions with a Self-Evolving Stage-Structured Skill Tree" />
-  <meta property="og:description" content="Pre-execution action rehearsal + self-evolving stage-structured skill tree. 94.2% on RoboTwin 2.0 Hard, 58.1% on RoboDojo, 96.0% zero-shot LingBot-VLA2, and 10/10 zero-shot real Franka FR3." />
+  <meta property="og:description" content="Pre-execution action rehearsal with a self-evolving stage-structured skill tree." />
   <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
 
-  <!-- Sticky Navigation Bar -->
+  <!-- Minimal Sticky Topbar -->
   <header class="topbar">
     <div class="container topbar-inner">
-      <a href="#top" class="brand">
-        <span class="brand-dot">A</span>
-        <span>ARISE</span>
-      </a>
+      <a href="#top" class="brand">ARISE</a>
       <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">Menu</button>
       <nav class="nav-links" id="navLinks">
         <a href="#overview">Overview</a>
         <a href="#rehearsal">Rehearsal</a>
         <a href="#real-world">Real World</a>
         <a href="#simulation">Simulation</a>
-        <a href="#skill-tree">Skill Tree</a>
         <a href="#results">Results</a>
         <a href="#bibtex">BibTeX</a>
       </nav>
     </div>
   </header>
 
-  <!-- Hero Section + Full Demo -->
+  <!-- Hero + Compact Demo Video -->
   <section class="hero" id="top">
     <div class="container">
       <div class="hero-header">
-        <div class="hero-eyebrow">Embodied Manipulation · Pre-Execution Action Rehearsal</div>
         <h1 class="hero-title">
           <span class="accent-word">ARISE</span>: Rehearsing Robot Actions with a<br />
           Self-Evolving Stage-Structured Skill Tree
@@ -66,64 +61,36 @@
         </div>
 
         <div class="hero-actions">
-          <a href="#overview" class="btn btn-primary" title="Paper link coming soon upon arXiv announcement">
+          <a href="#overview" class="btn btn-primary" title="arXiv paper coming soon">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="16" y1="13" x2="8" y2="13"/>
+              <line x1="16" y1="17" x2="8" y2="17"/>
+            </svg>
             <span>Paper</span>
-            <span class="btn-badge">arXiv Soon</span>
           </a>
-          <a href="#skill-tree" class="btn" title="Code and skill tree release coming soon">
-            <span>Code &amp; Skill Tree</span>
-            <span class="btn-badge">Coming Soon</span>
+          <a href="https://github.com/robbyant-research/ARISE" target="_blank" rel="noopener" class="btn" title="Code release coming soon">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/>
+            </svg>
+            <span>Code</span>
           </a>
-          <a href="#demo-player" class="btn">Watch Demo</a>
-          <a href="#rehearsal" class="btn">Interactive Rehearsal</a>
-          <a href="#bibtex" class="btn">BibTeX</a>
-        </div>
-
-        <div class="tldr-box">
-          <strong class="tldr-tag">TL;DR</strong>
-          <strong>ARISE</strong> inspects every proposed 3D action chunk <em>before execution</em> using on-demand 3D point grounding and a compact, self-evolving stage-structured skill tree—preventing irreversible manipulation failures and transferring zero-shot across unseen policies and real dual-arm robots.
+          <a href="#results" class="btn" title="Hugging Face models and skill tree coming soon">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M8.5 14.5c1 1.3 2.2 2 3.5 2s2.5-.7 3.5-2"/>
+              <circle cx="9.2" cy="10" r="1" fill="currentColor" stroke="none"/>
+              <circle cx="14.8" cy="10" r="1" fill="currentColor" stroke="none"/>
+            </svg>
+            <span>Hugging Face</span>
+          </a>
         </div>
       </div>
 
-      <!-- 4-Card Headline Metrics -->
-      <div class="kpi-strip">
-        <div class="kpi-card">
-          <div class="kpi-top">
-            <span class="kpi-val crimson">94.2%</span>
-            <span class="kpi-delta crimson">+17.4 pp</span>
-          </div>
-          <div class="kpi-label">RoboTwin 2.0 Hard</div>
-          <div class="kpi-sub">50 tasks · Frozen π₀.₅ + ARISE</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-top">
-            <span class="kpi-val teal">58.1%</span>
-            <span class="kpi-delta teal">+34.1 pp</span>
-          </div>
-          <div class="kpi-label">RoboDojo (5 Dimensions)</div>
-          <div class="kpi-sub">42 tasks · InternW0-Δ + ARISE</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-top">
-            <span class="kpi-val teal">96.0%</span>
-            <span class="kpi-delta teal">-44.4% fail</span>
-          </div>
-          <div class="kpi-label">Zero-Shot Cross-Policy</div>
-          <div class="kpi-sub">Unseen LingBot-VLA2 · Zero tree edits</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-top">
-            <span class="kpi-val indigo">10 / 10</span>
-            <span class="kpi-delta indigo">vs. 3/10</span>
-          </div>
-          <div class="kpi-label">Zero-Shot Real Franka FR3</div>
-          <div class="kpi-sub">Hang Mug (5/5) &amp; Fold Clothes (5/5)</div>
-        </div>
-      </div>
-
-      <!-- Full Demo Video with Chapter Jump Bar -->
-      <div class="demo-shell" id="demo-player">
-        <div class="demo-video-wrap">
+      <!-- Focused, narrower Demo Video -->
+      <div class="demo-wrap" id="demo-player">
+        <div class="demo-video-box">
           <video id="heroDemoVideo" controls playsinline preload="metadata" poster="assets/videos/arise_demo_poster.jpg">
             <source src="assets/videos/arise_demo_full.mp4" type="video/mp4" />
           </video>
@@ -133,216 +100,146 @@
     </div>
   </section>
 
-  <!-- Section 1: Abstract & Framework Overview -->
+  <!-- Section 1: Overview (Abstract + Architecture) -->
   <section class="section" id="overview">
     <div class="container">
-      <div class="section-head centered">
-        <span class="section-kicker">Overview</span>
-        <h2 class="section-title">Rehearsing Actions Before Physical Execution</h2>
-        <p class="section-desc">
-          Why wait for a dropped mug or misaligned grasp to retry? ARISE catches physical failures in 3D before the robot moves.
+      <div class="section-head">
+        <h2 class="section-title">Overview</h2>
+      </div>
+
+      <div class="abstract-prose">
+        <p>
+          Recent agentic manipulation systems pair pretrained robot policies with vision-language models (VLMs) for high-level planning and failure recovery. However, execution remains bottlenecked by imprecise action proposals that trigger irreversible failures beyond post-hoc intervention.
+        </p>
+        <p>
+          We introduce <strong>ARISE</strong> (<em>Action Rehearsal with Iterative Stage-wise Evolution</em>), in which a VLM inspects each proposed 3D tool-center-point (TCP) trajectory before execution. Using multi-view images and on-demand 3D point queries, the VLM anticipates physical consequences and decides whether to <strong>continue</strong> unchanged or <strong>edit</strong> the chunk. Rehearsal is guided by a compact <strong>stage-structured skill tree</strong> that shares reusable physical stage modules across tasks and evolves offline from logged rollouts via failure attribution, consolidation, and selective gating.
         </p>
       </div>
 
-      <div class="abstract-grid">
-        <div class="abstract-card">
-          <p>
-            Recent agentic manipulation systems pair pretrained robot policies with vision-language models (VLMs) for high-level planning and failure recovery. However, even with accurate planning, execution remains bottlenecked by imprecise action proposals causing irreversible failures beyond post-hoc intervention.
-          </p>
-          <p>
-            We introduce <strong>ARISE</strong> (<em>Action Rehearsal with Iterative Stage-wise Evolution</em>), in which a VLM inspects each proposed tool-center-point (TCP) trajectory before execution. Using multi-view images and on-demand 3D point queries, the VLM assesses the trajectory's expected physical consequences and decides whether to <strong>continue</strong> unchanged or <strong>edit</strong> it. To guide rehearsal, ARISE organizes natural-language instructions into a <strong>stage-structured skill tree</strong> that shares physical stage modules across tasks—specifying what to <em>Check</em>, how to <em>Edit</em>, and when each stage is <em>Done</em>—and automatically evolves this tree offline from logged rollouts via stage-level failure attribution, cross-task consolidation, and selective gating.
-          </p>
-        </div>
-
-        <div class="figure-frame">
-          <img
-            src="assets/figures/fig1_overview.png"
-            alt="ARISE Framework Overview: Stage-Structured Skill Tree, Offline Evolution, Online Action Rehearsal, and Zero-Shot Transfer"
-            id="fig1Img"
-            loading="lazy"
-          />
-          <div class="figure-caption">
-            <strong>Figure 1 · ARISE Architecture.</strong>
-            <strong>(a)</strong> A three-tier stage-structured skill tree shares reusable physical stage modules across tasks and evolves offline from logged rollouts via failure attribution (S1), stage revision (S2), consolidation (S3), and selective gating.
-            <strong>(b)</strong> Online action rehearsal previews each proposed 3D trajectory with on-demand 3D grounding and revises faulty chunks before execution.
-            <strong>(c)</strong> The evolved skill tree expands across datasets and transfers zero-shot to unseen VLAs and real dual-arm robots.
-          </div>
-        </div>
-
-        <div class="pillars-row">
-          <div class="pillar-card">
-            <span class="pillar-tag crimson">Online Rehearsal</span>
-            <h3>Pre-Execution 3D Inspection</h3>
-            <p>Each policy chunk is converted to world-frame TCP waypoints, grounded with on-demand 3D point queries, and accepted or edited before execution.</p>
-          </div>
-          <div class="pillar-card">
-            <span class="pillar-tag teal">Stage-Structured Tree</span>
-            <h3>2.4× More Compact Memory</h3>
-            <p>18 shared physical stage modules account for just 4.6% of stored words yet provide 60.2% of per-task guidance across 92 manipulation tasks.</p>
-          </div>
-          <div class="pillar-card">
-            <span class="pillar-tag indigo">Zero-Shot Transfer</span>
-            <h3>Policy- &amp; Embodiment-Agnostic</h3>
-            <p>Because skills encode physical geometry rather than policy weights, the same tree transfers unchanged to LingBot-VLA2 (96.0%) and physical Franka FR3 (10/10).</p>
-          </div>
-        </div>
-      </div>
+      <figure class="overview-figure">
+        <img
+          src="assets/figures/fig1_overview.png"
+          alt="ARISE Framework Overview"
+          id="fig1Img"
+          loading="lazy"
+        />
+        <figcaption>
+          <strong>Figure 1.</strong> ARISE organizes reusable stage modules in a three-tier skill tree evolved offline from logged rollouts <strong>(a)</strong>, previews and revises proposed 3D action chunks before execution <strong>(b)</strong>, and transfers zero-shot across datasets, unseen policies, and real dual-arm robots <strong>(c)</strong>.
+        </figcaption>
+      </figure>
     </div>
   </section>
 
   <!-- Section 2: Interactive Action Rehearsal Walkthrough -->
-  <section class="section alt" id="rehearsal">
+  <section class="section" id="rehearsal">
     <div class="container">
       <div class="section-head">
-        <span class="section-kicker">Interactive Walkthrough</span>
-        <h2 class="section-title">Step Inside Online Action Rehearsal</h2>
+        <h2 class="section-title">Online Action Rehearsal</h2>
         <p class="section-desc">
-          Inspect real decision turns on <code>hanging_mug</code> (RoboTwin 2.0 Hard, frozen π₀.₅ + ARISE). Select a stage turn below and step through <strong>3D Grounding → VLA Proposal → VLM Decision</strong>.
+          Inspect real decision turns on <code>hanging_mug</code> (RoboTwin 2.0 Hard, frozen π₀.₅ + ARISE). Switch turns below and step through 3D grounding, policy proposal, and VLM decision.
         </p>
       </div>
 
-      <div class="walkthrough-card">
-        <div class="stage-ribbon" id="stageRibbon"></div>
+      <div class="wt-wrap">
+        <div class="turn-tabs" id="turnTabs"></div>
 
-        <div class="wt-main-grid">
-          <!-- Left: 3D Projected Multi-View Scene -->
-          <div class="wt-panel">
-            <div class="wt-panel-head">
-              <div class="wt-turn-title">
-                <span id="wtTurnTitle">Turn 3 · lower</span>
-                <span class="btn-badge" id="wtArmBadge">Left Arm</span>
-              </div>
-              <span class="decision-pill edit" id="wtDecisionPill">Edit</span>
+        <div class="wt-visual-grid">
+          <div class="wt-col">
+            <div class="wt-col-head">
+              <span class="wt-col-title" id="wtTurnTitle">Turn 3 · lower</span>
+              <span class="decision-badge edit" id="wtDecisionPill">Edit</span>
             </div>
-            <div class="wt-scene-box">
+            <div class="wt-media-frame">
               <img id="wtSceneImg" src="assets/walkthrough/turn3_scene.jpg" alt="3D projected rehearsal scene" />
             </div>
-            <div class="wt-summary-bar edit" id="wtSummaryBar">
-              <span id="wtSummaryText">Lower the mug an additional 4.1 cm.</span>
-              <span style="font-size: 0.78rem; opacity: 0.85;">Click turns above ↑</span>
-            </div>
+            <p class="wt-caption" id="wtSummaryText">Lower the mug an additional 4.1 cm.</p>
           </div>
 
-          <!-- Right: Synchronized 3-Step 2D Metric Cross-Section -->
-          <div class="wt-panel">
-            <div class="stepper-controls">
+          <div class="wt-col">
+            <div class="wt-col-head">
               <div class="step-tabs" id="wtStepTabs"></div>
-              <button class="autoplay-btn" id="wtAutoplayBtn">▶ Step Animation</button>
+              <button class="play-btn" id="wtAutoplayBtn">▶ Play</button>
             </div>
-            <div class="wt-2d-box">
-              <img id="wt2dImg" src="assets/walkthrough/turn3_step3_decision.png" alt="2D metric trajectory cross-section" />
+            <div class="wt-media-frame">
+              <img id="wt2dImg" src="assets/walkthrough/turn3_step3_decision.png" alt="2D trajectory cross-section" />
             </div>
-            <div class="wt-step-note" id="wtStepNote"></div>
+            <p class="wt-caption" id="wtStepNote"></p>
           </div>
         </div>
 
-        <!-- Bottom: Retrieved Stage Skill + VLM Rehearsal Reasoning -->
-        <div class="wt-detail-grid">
-          <div class="wt-detail-card">
-            <h4>Retrieved Stage Skill Module</h4>
-            <div class="rule-row"><b>Check:</b> <span id="wtSkillCheck"></span></div>
-            <div class="rule-row"><b>Edit:</b> <span id="wtSkillEdit"></span></div>
-            <div class="rule-row"><b>Done:</b> <span id="wtSkillDone"></span></div>
+        <div class="wt-notes-grid">
+          <div class="wt-note-block">
+            <h4>Retrieved Stage Skill</h4>
+            <p><strong>Check:</strong> <span id="wtSkillCheck"></span></p>
+            <p><strong>Edit:</strong> <span id="wtSkillEdit"></span></p>
+            <p><strong>Done:</strong> <span id="wtSkillDone"></span></p>
           </div>
-          <div class="wt-detail-card">
-            <h4>VLM Rehearsal Reasoning</h4>
-            <div class="rule-row"><b>Observation:</b> <span id="wtReasonObs"></span></div>
-            <div class="rule-row"><b>Rehearsal:</b> <span id="wtReasonReh"></span></div>
-            <div class="rule-row"><b>Decision:</b> <span id="wtReasonDec"></span></div>
+          <div class="wt-note-block">
+            <h4>Rehearsal Reasoning</h4>
+            <p><strong>Observation:</strong> <span id="wtReasonObs"></span></p>
+            <p><strong>Rehearsal:</strong> <span id="wtReasonReh"></span></p>
+            <p><strong>Decision:</strong> <span id="wtReasonDec"></span></p>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Section 3: Real-World Zero-Shot Transfer -->
+  <!-- Section 3: Real-World Zero-Shot Deployment -->
   <section class="section" id="real-world">
     <div class="container">
       <div class="section-head">
-        <span class="section-kicker">Real-World Deployment</span>
-        <h2 class="section-title">Zero-Shot Sim-to-Real Transfer on Dual-Arm Franka FR3</h2>
+        <h2 class="section-title">Real-World Zero-Shot</h2>
         <p class="section-desc">
-          The simulation-evolved skill tree transfers directly to physical dual-arm manipulation without real-world tuning, lifting GPT-6.2 from <strong>3/10</strong> (direct control) to <strong>10/10</strong> when rehearsing its own action proposals.
+          The simulation-evolved skill tree transfers directly to dual-arm Franka FR3 without real-world tuning, achieving <strong>10/10</strong> success (vs. <strong>3/10</strong> direct VLM control).
         </p>
       </div>
 
       <div class="real-grid">
-        <div class="video-card">
-          <div class="video-card-media">
+        <div class="media-item">
+          <div class="media-frame wide">
             <video class="autoplay-video" muted loop playsinline controls preload="metadata" poster="assets/videos/real_hang_mug.jpg">
               <source src="assets/videos/real_hang_mug.mp4" type="video/mp4" />
             </video>
-            <span class="video-badge-tl">Zero-Shot from Sim Tree</span>
-            <span class="video-badge-tr">5 / 5 Success</span>
             <div class="pip-inset">
               <img src="assets/figures/real_hang_mug_wrist.jpg" alt="Active right wrist camera view" />
-              <div class="pip-label">Active R-Wrist View</div>
+              <div class="pip-label">Active R-Wrist</div>
             </div>
           </div>
-          <div class="video-card-body">
-            <div>
-              <h3 class="video-card-title">Hang Mug on Rack</h3>
-              <div class="video-card-meta">Dual-arm Franka FR3 · Active wrist inspection + peg alignment (2×)</div>
-            </div>
+          <div class="media-meta">
+            <span class="media-title">Hang Mug on Rack</span>
+            <span class="media-score">5 / 5</span>
           </div>
         </div>
 
-        <div class="video-card">
-          <div class="video-card-media">
+        <div class="media-item">
+          <div class="media-frame wide">
             <video class="autoplay-video" muted loop playsinline controls preload="metadata" poster="assets/videos/real_fold_clothes.jpg">
               <source src="assets/videos/real_fold_clothes.mp4" type="video/mp4" />
             </video>
-            <span class="video-badge-tl">Zero-Shot from Sim Tree</span>
-            <span class="video-badge-tr">5 / 5 Success</span>
           </div>
-          <div class="video-card-body">
-            <div>
-              <h3 class="video-card-title">Fold Clothes (Deformable Garment)</h3>
-              <div class="video-card-meta">Dual-arm Franka FR3 · Bimanual corner grasp &amp; symmetric fold (2.4×)</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="real-summary-strip">
-        <div>
-          <strong style="color: var(--ink); font-size: 1.02rem;">Zero-Shot Self-Rehearsal vs. Direct Control</strong>
-          <div style="font-size: 0.88rem; color: var(--muted); margin-top: 2px;">
-            Same frontier VLM (GPT-6.2) on physical Franka FR3, zero real-world skill edits or fine-tuning.
-          </div>
-        </div>
-        <div class="real-stat">
-          <span class="real-stat-num">10 / 10</span>
-          <div>
-            <div style="font-weight: 700; color: var(--ink); font-size: 0.9rem;">ARISE (Zero-Shot)</div>
-            <div style="font-size: 0.8rem; color: var(--muted);">Hang Mug 5/5 · Fold Clothes 5/5</div>
-          </div>
-        </div>
-        <div class="real-stat">
-          <span class="real-stat-num muted">3 / 10</span>
-          <div>
-            <div style="font-weight: 700; color: var(--body); font-size: 0.9rem;">GPT-6.2 Direct</div>
-            <div style="font-size: 0.8rem; color: var(--muted);">Hang Mug 1/5 · Fold Clothes 2/5</div>
+          <div class="media-meta">
+            <span class="media-title">Fold Clothes</span>
+            <span class="media-score">5 / 5</span>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Section 4: Simulation Rollout Gallery -->
-  <section class="section alt" id="simulation">
+  <!-- Section 4: Simulation Rollouts -->
+  <section class="section" id="simulation">
     <div class="container">
-      <div class="filter-bar">
-        <div class="section-head" style="margin-bottom: 0;">
-          <span class="section-kicker">Simulation Rollouts</span>
-          <h2 class="section-title">92 Tasks Across RoboTwin 2.0 Hard &amp; RoboDojo</h2>
-          <p class="section-desc">
-            Representative ARISE rollouts pairing frozen policies (π₀.₅ and InternW0-Δ) with pre-execution action rehearsal. Click any clip to expand.
-          </p>
-        </div>
+      <div class="section-head">
+        <h2 class="section-title">Simulation Rollouts</h2>
+        <p class="section-desc">
+          Representative rollouts across RoboTwin 2.0 Hard (π₀.₅ + ARISE) and RoboDojo (InternW0-Δ + ARISE). Click any video to enlarge.
+        </p>
+      </div>
 
+      <div class="tabs-center">
         <div class="pill-tabs" id="simFilterTabs">
-          <button class="pill-tab active" data-filter="all">All (6)</button>
+          <button class="pill-tab active" data-filter="all">All</button>
           <button class="pill-tab" data-filter="robotwin">RoboTwin 2.0 Hard</button>
           <button class="pill-tab" data-filter="robodojo">RoboDojo</button>
         </div>
@@ -352,189 +249,100 @@
     </div>
   </section>
 
-  <!-- Section 5: Interactive Skill Tree & Offline Evolution -->
-  <section class="section" id="skill-tree">
+  <!-- Section 5: Quantitative Results -->
+  <section class="section" id="results">
     <div class="container">
       <div class="section-head">
-        <span class="section-kicker">Skill Organization &amp; RSI</span>
-        <h2 class="section-title">Self-Evolving Stage-Structured Skill Tree</h2>
+        <h2 class="section-title">Quantitative Results</h2>
         <p class="section-desc">
-          Select a task skill below to see how it composes shared physical stage modules across benchmarks while keeping total memory 2.4× more compact than flat prompts.
+          Evaluated across 92 simulated tasks (920 disjoint test episodes), zero-shot cross-policy transfer, and component ablations.
         </p>
       </div>
 
-      <div class="tree-evo-grid">
-        <!-- Left: Interactive 3-Tier Tree -->
-        <div class="panel-card">
-          <h3>Interactive 3-Tier Skill Tree</h3>
-          <p class="panel-sub">Click a task skill or shared stage module to inspect cross-task composition.</p>
-
-          <div class="tier-block">
-            <div class="tier-label">1 · Category Nodes</div>
-            <div class="tier-chips" id="treeCats"></div>
-          </div>
-
-          <div class="tier-block">
-            <div class="tier-label">2 · Task Skills (Click to Inspect)</div>
-            <div class="tier-chips" id="treeTasks"></div>
-            <div id="treeTaskNote" style="margin-top: 9px; font-size: 0.84rem; color: var(--body);"></div>
-          </div>
-
-          <div class="tier-block" style="margin-bottom: 0;">
-            <div class="tier-label">3 · Shared Physical Stage Modules (18 Total)</div>
-            <div class="tier-chips" id="treeModules"></div>
-            <div class="module-preview" id="modulePreview"></div>
+      <!-- Block A: Benchmark & Zero-Shot Switcher -->
+      <div class="result-block">
+        <div class="tabs-center">
+          <div class="pill-tabs" id="benchTabs">
+            <button class="pill-tab active" data-bench="robotwin">RoboTwin 2.0 Hard</button>
+            <button class="pill-tab" data-bench="robodojo">RoboDojo</button>
+            <button class="pill-tab" data-bench="zeroshot">Zero-Shot Transfer</button>
           </div>
         </div>
 
-        <!-- Right: Evolution Curves & Compactness -->
-        <div class="panel-card">
-          <h3>Iterative Offline Evolution (T₁ → T₃)</h3>
-          <p class="panel-sub">Consistent test gains across three RSI rounds with bounded tree growth (+1.0% / iter).</p>
+        <div class="bench-stage" id="benchStage">
+          <div class="bench-stage-head">
+            <h3 id="benchTitle"></h3>
+            <span id="benchSub" class="bench-sub"></span>
+          </div>
+          <div id="benchContent"></div>
+        </div>
+      </div>
 
-          <div class="evo-charts-stack">
-            <div class="mini-chart-box">
-              <div id="evoChartRT"></div>
+      <!-- Block B: Iterative Skill Evolution & Compactness -->
+      <div class="result-block">
+        <div class="sub-head">
+          <h3>Iterative Skill Evolution (T₁ → T₃)</h3>
+          <p>Offline evolution improves test success monotonically while keeping memory compact across 92 tasks.</p>
+        </div>
+
+        <div class="two-col-charts">
+          <div class="chart-card" id="evoChartRT"></div>
+          <div class="chart-card" id="evoChartRD"></div>
+        </div>
+
+        <div class="compact-strip">
+          <div class="compact-head">
+            <span>Skill Tree Compactness (92 Tasks)</span>
+            <strong>2.4× smaller · 18 shared modules provide 60.2% of per-task guidance</strong>
+          </div>
+          <div class="compact-bars">
+            <div class="cbar-row">
+              <span class="cbar-label">Flat Prompts</span>
+              <div class="cbar-track"><div class="cbar-fill muted" style="width: 100%;"></div></div>
+              <span class="cbar-val">177.5k words</span>
             </div>
-            <div class="mini-chart-box">
-              <div id="evoChartRD"></div>
-            </div>
-            <div class="mini-chart-box">
-              <div style="display:flex; justify-content:space-between; align-items:baseline; gap:8px;">
-                <strong style="color: var(--ink); font-size: 0.94rem;">Compact Tree Memory (92 Tasks)</strong>
-                <span class="kpi-delta teal">2.4× smaller</span>
-              </div>
-              <div class="compact-bars">
-                <div class="cbar-row">
-                  <span style="color: var(--muted);">Flat Prompts</span>
-                  <div class="cbar-track"><div class="cbar-fill" style="width: 100%; background: #94a3b8;"></div></div>
-                  <strong style="text-align:right; color: var(--muted);">177.5k</strong>
-                </div>
-                <div class="cbar-row">
-                  <strong style="color: var(--teal);">ARISE Tree</strong>
-                  <div class="cbar-track"><div class="cbar-fill" style="width: 41.7%; background: var(--teal);"></div></div>
-                  <strong style="text-align:right; color: var(--teal);">74.0k</strong>
-                </div>
-              </div>
-              <div style="margin-top: 10px; font-size: 0.82rem; color: var(--muted);">
-                18 shared modules = <strong style="color: var(--ink);">4.6%</strong> of words, providing <strong style="color: var(--teal);">60.2%</strong> of per-task guidance.
-              </div>
+            <div class="cbar-row">
+              <span class="cbar-label teal">ARISE Tree</span>
+              <div class="cbar-track"><div class="cbar-fill teal" style="width: 41.7%;"></div></div>
+              <span class="cbar-val teal">74.0k words</span>
             </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- Section 6: Quantitative Results & Efficiency Ablations -->
-  <section class="section alt" id="results">
-    <div class="container">
-      <div class="section-head">
-        <span class="section-kicker">Quantitative Evaluation</span>
-        <h2 class="section-title">Benchmarks, Zero-Shot Transfer &amp; Efficiency Ablations</h2>
-        <p class="section-desc">
-          Evaluated across 92 simulated tasks (920 disjoint test episodes) and a 10-task × 10-seed component ablation study.
-        </p>
-      </div>
-
-      <!-- Top Row: Main Benchmark Switcher + Zero-Shot LingBot-VLA2 Hero -->
-      <div class="results-top-grid">
-        <div class="bench-chart-card">
-          <div class="bench-head">
-            <div>
-              <h3 id="benchTitle" style="margin: 0; font-family: var(--font-display); font-size: 1.15rem; color: var(--ink);"></h3>
-              <div id="benchSub" style="font-size: 0.92rem; margin-top: 2px;"></div>
-            </div>
-            <div class="pill-tabs" id="benchTabs">
-              <button class="pill-tab active" data-bench="robotwin">RoboTwin 2.0 Hard</button>
-              <button class="pill-tab" data-bench="robodojo">RoboDojo</button>
-            </div>
-          </div>
-          <div id="benchBarChart"></div>
-          <table class="bench-table" id="benchTable"></table>
+      <!-- Block C: Component Ablations (Pareto Frontier) -->
+      <div class="result-block">
+        <div class="sub-head">
+          <h3>Component Ablations</h3>
+          <p>Both pre-execution rehearsal and frozen VLA proposals are essential for accuracy and execution efficiency.</p>
         </div>
 
-        <div class="zeroshot-hero">
-          <div class="zeroshot-banner">Zero-Shot Cross-Policy Transfer</div>
-          <div class="zeroshot-body">
-            <div class="zs-flow">
-              <div class="zs-box">π₀.₅ Skill Tree</div>
-              <span style="color: var(--teal); font-weight: 800; font-size: 1.25rem;">→</span>
-              <div class="zs-box target">LingBot-VLA2</div>
-            </div>
-
-            <div class="zs-jump">
-              <div>
-                <div style="font-size: 0.88rem; font-weight: 700; color: var(--muted); margin-bottom: 4px;">Frozen Policy</div>
-                <div class="zs-big muted">92.8%</div>
-                <div class="zs-sub">7.2% failure rate</div>
-              </div>
-              <div style="font-size: 1.8rem; font-weight: 800; color: var(--teal);">↗</div>
-              <div>
-                <div style="font-size: 0.88rem; color: var(--teal); margin-bottom: 4px;"><strong>+ ARISE</strong> (Zero-Shot)</div>
-                <div class="zs-big teal">96.0%</div>
-                <div class="zs-sub" style="color: var(--teal);">4.0% failure rate</div>
-              </div>
-            </div>
-
-            <div style="font-size: 0.88rem; color: var(--body); background: rgba(255,255,255,0.72); border: 1px solid var(--teal-border); border-radius: 12px; padding: 12px 14px;">
-              Evaluated across all <strong>50 RoboTwin 2.0 Hard tasks</strong> (500 episodes, 6.2 min/ep) without modifying a single word of the π₀.₅ skill tree.
-            </div>
-
-            <div class="zs-impact">-44.4% Failure Rate Reduction</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Bottom Row: 2D Pareto Efficiency Frontier + Highlighted Ablations -->
-      <div class="pareto-card">
-        <h3 style="margin: 0; font-family: var(--font-display); font-size: 1.18rem; color: var(--ink);">
-          Component Ablations: Accuracy &amp; Efficiency Frontier (Table 2)
-        </h3>
-        <div class="pareto-grid">
-          <div class="pareto-plot-wrap">
-            <div class="pareto-plot-title">Motion Efficiency vs. Success</div>
+        <div class="two-col-charts">
+          <div class="chart-card">
+            <div class="chart-card-title">Motion Efficiency vs. Success</div>
             <div id="paretoPathSvg"></div>
           </div>
-          <div class="pareto-plot-wrap">
-            <div class="pareto-plot-title">Reasoning Efficiency vs. Success</div>
+          <div class="chart-card">
+            <div class="chart-card-title">Reasoning Efficiency vs. Success</div>
             <div id="paretoTurnsSvg"></div>
           </div>
-          <div class="ablation-stack">
-            <div class="abl-kpi-box crimson">
-              <div class="abl-kpi-title">w/o Rehearsal</div>
-              <div class="abl-kpi-tiles">
-                <div class="abl-tile">
-                  <div class="abl-tile-num crimson">-15.0 pp</div>
-                  <div class="abl-tile-lbl">Success</div>
-                </div>
-                <div class="abl-tile">
-                  <div class="abl-tile-num">+59%</div>
-                  <div class="abl-tile-lbl">Joint Path</div>
-                </div>
-                <div class="abl-tile">
-                  <div class="abl-tile-num">+50%</div>
-                  <div class="abl-tile-lbl">VLM Turns</div>
-                </div>
-              </div>
-            </div>
+        </div>
 
-            <div class="abl-kpi-box indigo">
-              <div class="abl-kpi-title">w/o VLA</div>
-              <div class="abl-kpi-tiles">
-                <div class="abl-tile">
-                  <div class="abl-tile-num indigo">-12.0 pp</div>
-                  <div class="abl-tile-lbl">Success</div>
-                </div>
-                <div class="abl-tile">
-                  <div class="abl-tile-num">+59%</div>
-                  <div class="abl-tile-lbl">Joint Path</div>
-                </div>
-                <div class="abl-tile">
-                  <div class="abl-tile-num">+40%</div>
-                  <div class="abl-tile-lbl">VLM Turns</div>
-                </div>
-              </div>
+        <div class="abl-summary-row">
+          <div class="abl-summary crimson">
+            <span class="abl-summary-name">w/o Rehearsal</span>
+            <div class="abl-summary-metrics">
+              <span><strong>-15.0 pp</strong> Success</span>
+              <span><strong>+59%</strong> Joint Path</span>
+              <span><strong>+50%</strong> VLM Turns</span>
+            </div>
+          </div>
+          <div class="abl-summary indigo">
+            <span class="abl-summary-name">w/o VLA</span>
+            <div class="abl-summary-metrics">
+              <span><strong>-12.0 pp</strong> Success</span>
+              <span><strong>+59%</strong> Joint Path</span>
+              <span><strong>+40%</strong> VLM Turns</span>
             </div>
           </div>
         </div>
@@ -542,15 +350,14 @@
     </div>
   </section>
 
-  <!-- Section 7: BibTeX & Acknowledgments -->
-  <section class="section" id="bibtex">
-    <div class="container" style="max-width: 900px;">
+  <!-- Section 6: BibTeX -->
+  <section class="section section-bib" id="bibtex">
+    <div class="container">
       <div class="section-head">
-        <span class="section-kicker">Citation</span>
         <h2 class="section-title">BibTeX</h2>
       </div>
       <div class="bibtex-wrap">
-        <button class="copy-btn" id="copyBibBtn">Copy BibTeX</button>
+        <button class="copy-btn" id="copyBibBtn">Copy</button>
         <pre><code id="bibtexCode"></code></pre>
       </div>
     </div>
@@ -558,12 +365,12 @@
 
   <footer class="footer">
     <div class="container">
-      <p><strong>Acknowledgments:</strong> This work was supported by the Ant Group Research Intern Program. We thank Linning Xu and Lihan Jiang for their helpful discussions.</p>
-      <p>ARISE Project Page · Robbyant Research</p>
+      <p>Supported by the Ant Group Research Intern Program. We thank Linning Xu and Lihan Jiang for helpful discussions.</p>
+      <p class="footer-sub">ARISE · Robbyant Research</p>
     </div>
   </footer>
 
-  <!-- Lightbox Modal for Figures & Videos -->
+  <!-- Lightbox Modal -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
     <div class="lightbox-inner">
       <button class="lightbox-close" id="lightboxClose" aria-label="Close modal">&times;</button>
