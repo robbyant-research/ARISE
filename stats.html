@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>ARISE · 访问统计</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body { background: var(--bg-soft); font-variant-numeric: tabular-nums; }
+    main { max-width: 940px; margin: auto; padding: 48px 24px; }
+    header, .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    header { padding-bottom: 20px; border-bottom: 1px solid var(--border); }
+    header strong { color: var(--teal); font-size: 1.25rem; }
+    h1, h2, b { color: var(--ink); line-height: 1.35; }
+    h1 { margin: 36px 0 6px; font-size: 1.65rem; }
+    h2 { margin: 0; font-size: 1rem; }
+    p, small { margin: 0; color: var(--muted); font-size: .85rem; }
+    button, section { background: white; border: 1px solid var(--border); border-radius: 12px; }
+    button { padding: 7px 16px; color: var(--body); font-size: .9rem; }
+    button:disabled { opacity: .55; cursor: wait; }
+    button:hover { border-color: var(--teal-mid); }
+    #totals { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; margin: 22px 0 16px; }
+    #totals button { text-align: left; padding: 16px 20px; }
+    #totals button[aria-pressed="true"] { background: var(--teal-soft); border-color: var(--teal); color: var(--teal); }
+    b { display: block; font-size: clamp(1.35rem,3vw,2rem); margin-top: 8px; overflow-wrap: anywhere; }
+    [aria-pressed="true"] b { color: inherit; }
+    section { padding: 24px; }
+    #chart { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); margin: 24px 0 12px; }
+    .day { text-align: center; font-size: .82rem; }
+    .day div { height: 168px; display: flex; flex-direction: column; align-items: center; justify-content: end; border-bottom: 1px solid var(--border); margin-bottom: 8px; }
+    .day i { width: 48%; max-width: 48px; border-radius: 4px 4px 0 0; background: var(--teal); margin-top: 6px; }
+    .day:last-child { font-weight: 700; color: var(--teal); }
+    footer { margin: 20px 0; }
+    footer p+p { margin-top: 6px; }
+    @media (max-width: 650px) {
+      main { padding: 22px 14px; }
+      #totals { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+      #totals button, section { padding: 14px 10px; }
+      .day { font-size: .72rem; }
+      .row { flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header><strong>ARISE</strong><button id="refresh" type="button">刷新数据</button></header>
+    <h1>项目主页访问统计</h1>
+    <p id="status" role="status">正在读取数据…</p>
+    <div id="totals" role="group" aria-label="选择累计指标查看每日趋势">
+      <button data-key="views" aria-pressed="true">主页访问<b>—</b></button>
+      <button data-key="paper" aria-pressed="false">Paper 点击<b>—</b></button>
+      <button data-key="github" aria-pressed="false">GitHub 点击<b>—</b></button>
+      <button data-key="demo" aria-pressed="false">Demo 播放<b>—</b></button>
+    </div>
+    <section>
+      <div class="row"><h2 id="metric">主页访问</h2><small>近 7 天 · 北京时间</small></div>
+      <div id="chart" aria-live="polite"></div>
+      <p id="note"></p>
+    </section>
+    <footer>
+      <p>上方为累计次数。每次打开或刷新主页计一次，主视频每次打开页面只计首次播放。切换章节和恢复播放不重复计数。</p>
+      <p>数据来自 <a href="https://countapi.mileshilliard.com/" target="_blank" rel="noopener noreferrer">Count API</a>。计数公开可读写，仅供参考，不代表独立访客数。查看此页不增加计数。</p>
+    </footer>
+    <noscript>请启用 JavaScript 查看统计。</noscript>
+  </main>
+  <script type="module" src="stats.js"></script>
+</body>
+</html>
