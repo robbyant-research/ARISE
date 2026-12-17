@@ -22,7 +22,6 @@
       <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">Menu</button>
       <nav class="nav-links" id="navLinks">
         <a href="#overview">Overview</a>
-        <a href="#rehearsal">Rehearsal</a>
         <a href="#real-world">Real World</a>
         <a href="#simulation">Simulation</a>
         <a href="#results">Results</a>
@@ -130,62 +129,7 @@
     </div>
   </section>
 
-  <!-- Section 2: Interactive Action Rehearsal Walkthrough -->
-  <section class="section" id="rehearsal">
-    <div class="container">
-      <div class="section-head">
-        <h2 class="section-title">Online Action Rehearsal</h2>
-        <p class="section-desc">
-          Inspect real decision turns on <code>hanging_mug</code> (RoboTwin 2.0 Hard, frozen π₀.₅ + ARISE). Switch turns below and step through 3D grounding, policy proposal, and VLM decision.
-        </p>
-      </div>
-
-      <div class="wt-wrap">
-        <div class="turn-tabs" id="turnTabs"></div>
-
-        <div class="wt-visual-grid">
-          <div class="wt-col">
-            <div class="wt-col-head">
-              <span class="wt-col-title" id="wtTurnTitle">Turn 3 · lower</span>
-              <span class="decision-badge edit" id="wtDecisionPill">Edit</span>
-            </div>
-            <div class="wt-media-frame">
-              <img id="wtSceneImg" src="assets/walkthrough/turn3_scene.jpg" alt="3D projected rehearsal scene" />
-            </div>
-            <p class="wt-caption" id="wtSummaryText">Lower the mug an additional 4.1 cm.</p>
-          </div>
-
-          <div class="wt-col">
-            <div class="wt-col-head">
-              <div class="step-tabs" id="wtStepTabs"></div>
-              <button class="play-btn" id="wtAutoplayBtn">▶ Play</button>
-            </div>
-            <div class="wt-media-frame">
-              <img id="wt2dImg" src="assets/walkthrough/turn3_step3_decision.png" alt="2D trajectory cross-section" />
-            </div>
-            <p class="wt-caption" id="wtStepNote"></p>
-          </div>
-        </div>
-
-        <div class="wt-notes-grid">
-          <div class="wt-note-block">
-            <h4>Retrieved Stage Skill</h4>
-            <p><strong>Check:</strong> <span id="wtSkillCheck"></span></p>
-            <p><strong>Edit:</strong> <span id="wtSkillEdit"></span></p>
-            <p><strong>Done:</strong> <span id="wtSkillDone"></span></p>
-          </div>
-          <div class="wt-note-block">
-            <h4>Rehearsal Reasoning</h4>
-            <p><strong>Observation:</strong> <span id="wtReasonObs"></span></p>
-            <p><strong>Rehearsal:</strong> <span id="wtReasonReh"></span></p>
-            <p><strong>Decision:</strong> <span id="wtReasonDec"></span></p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Section 3: Real-World Zero-Shot Deployment -->
+  <!-- Section 2: Real-World Zero-Shot Deployment -->
   <section class="section" id="real-world">
     <div class="container">
       <div class="section-head">
