@@ -22,8 +22,8 @@
       <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">Menu</button>
       <nav class="nav-links" id="navLinks">
         <a href="#overview">Overview</a>
-        <a href="#real-world">Real World</a>
         <a href="#results">Results</a>
+        <a href="#real-world">Real World</a>
         <a href="#bibtex">BibTeX</a>
       </nav>
     </div>
@@ -128,69 +128,7 @@
     </div>
   </section>
 
-  <!-- Section 2: Real-World Zero-Shot Deployment -->
-  <section class="section" id="real-world">
-    <div class="container">
-      <div class="section-head">
-        <h2 class="section-title">Real-World Demonstrations</h2>
-        <p class="section-desc">
-          The simulation-evolved skill tree transfers zero-shot to a physical dual-arm Franka FR3 without real-world tuning, achieving <strong>10/10</strong> across <em>Hang Mug</em> (5/5) and <em>Fold Clothes</em> (5/5) vs. <strong>3/10</strong> for direct VLM control, alongside additional tabletop tasks.
-        </p>
-      </div>
-
-      <div class="real-grid">
-        <div class="media-item">
-          <div class="media-frame">
-            <video class="autoplay-video" muted loop playsinline controls preload="metadata" poster="assets/videos/real_hang_mug.jpg">
-              <source src="assets/videos/real_hang_mug.mp4" type="video/mp4" />
-            </video>
-          </div>
-          <div class="media-meta">
-            <span class="media-title">Hang Mug on Rack</span>
-            <span class="media-score">5 / 5</span>
-          </div>
-        </div>
-
-        <div class="media-item">
-          <div class="media-frame">
-            <video class="autoplay-video" muted loop playsinline controls preload="metadata" poster="assets/videos/real_fold_clothes.jpg">
-              <source src="assets/videos/real_fold_clothes.mp4" type="video/mp4" />
-            </video>
-          </div>
-          <div class="media-meta">
-            <span class="media-title">Fold Clothes</span>
-            <span class="media-score">5 / 5</span>
-          </div>
-        </div>
-
-        <div class="media-item">
-          <div class="media-frame">
-            <video class="autoplay-video" muted loop playsinline controls preload="metadata" poster="assets/videos/real_stack_bowls.jpg">
-              <source src="assets/videos/real_stack_bowls.mp4" type="video/mp4" />
-            </video>
-          </div>
-          <div class="media-meta">
-            <span class="media-title">Stack Bowls</span>
-            <span class="media-tag">Zero-Shot</span>
-          </div>
-        </div>
-
-        <div class="media-item">
-          <div class="media-frame">
-            <video class="autoplay-video" muted loop playsinline controls preload="metadata" poster="assets/videos/real_pour_sand.jpg">
-              <source src="assets/videos/real_pour_sand.mp4" type="video/mp4" />
-            </video>
-          </div>
-          <div class="media-meta">
-            <span class="media-title">Pour Granular Sand</span>
-            <span class="media-tag">Zero-Shot</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Section 3: Simulation & Quantitative Results -->
+  <!-- Section 2: Simulation & Quantitative Results -->
   <section class="section" id="results">
     <div class="container">
       <div class="section-head">
@@ -285,6 +223,34 @@
               <span><strong>+59%</strong> Joint Path</span>
               <span><strong>+40%</strong> VLM Turns</span>
             </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Real-World Demonstrations (LingBot-VA Sidebar + Stage Layout) -->
+  <section class="section" id="real-world">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title">Real-World Demonstrations</h2>
+        <p class="section-desc">
+          The simulation-evolved skill tree transfers zero-shot to a physical dual-arm Franka FR3 without real-world tuning, achieving <strong>10/10</strong> across <em>Hang Mug</em> (5/5) and <em>Fold Clothes</em> (5/5) vs. <strong>3/10</strong> direct VLM control.
+        </p>
+      </div>
+
+      <div class="real-showcase">
+        <div class="real-sidebar" id="realSidebar"></div>
+
+        <div class="real-stage">
+          <div class="real-stage-frame">
+            <video id="realStageVideo" class="autoplay-video" muted loop playsinline controls preload="metadata" poster="assets/videos/real_hang_mug.jpg">
+              <source id="realStageSrc" src="assets/videos/real_hang_mug.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="real-stage-caption">
+            <strong id="realStageTitle">Hang Mug on Rack · Trial 1 (5 / 5)</strong>
+            <span id="realStageDesc">Zero-shot transfer from the RoboTwin skill tree with active right-wrist camera inspection before release.</span>
           </div>
         </div>
       </div>

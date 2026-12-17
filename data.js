@@ -369,6 +369,78 @@ window.ARISE_DATA = {
     ]
   },
 
+  realShowcase: [
+    {
+      group: "Precision",
+      items: [
+        {
+          id: "hang_mug_1",
+          title: "Hang Mug I",
+          fullTitle: "Hang Mug on Rack · Trial 1 (5 / 5)",
+          desc: "Zero-shot transfer from the RoboTwin skill tree with active right-wrist camera inspection before release.",
+          video: "assets/videos/real_hang_mug.mp4",
+          poster: "assets/videos/real_hang_mug.jpg",
+          thumb: "assets/videos/thumb_hang_mug.jpg"
+        },
+        {
+          id: "hang_mug_2",
+          title: "Hang Mug II",
+          fullTitle: "Hang Mug on Rack · Trial 2 (5 / 5)",
+          desc: "Generalizes zero-shot across randomized mug and rack placements on the dual-arm Franka FR3.",
+          video: "assets/videos/real_hang_mug_2.mp4",
+          poster: "assets/videos/real_hang_mug_2.jpg",
+          thumb: "assets/videos/thumb_hang_mug_2.jpg"
+        }
+      ]
+    },
+    {
+      group: "Deformable & Granular",
+      items: [
+        {
+          id: "fold_clothes",
+          title: "Fold Clothes",
+          fullTitle: "Fold Clothes (5 / 5)",
+          desc: "Zero-shot transfer from the RoboDojo skill tree: bimanual corner grasping, symmetric folding, and stage verification.",
+          video: "assets/videos/real_fold_clothes.mp4",
+          poster: "assets/videos/real_fold_clothes.jpg",
+          thumb: "assets/videos/thumb_fold_clothes.jpg"
+        },
+        {
+          id: "pour_sand",
+          title: "Pour Sand",
+          fullTitle: "Pour Granular Sand (Zero-Shot)",
+          desc: "Aligns the bowl rim over the target plate, tilts smoothly to pour granular sand, and sets the bowl back down.",
+          video: "assets/videos/real_pour_sand.mp4",
+          poster: "assets/videos/real_pour_sand.jpg",
+          thumb: "assets/videos/thumb_pour_sand.jpg"
+        }
+      ]
+    },
+    {
+      group: "Bimanual Pick & Place",
+      items: [
+        {
+          id: "stack_bowls",
+          title: "Stack Bowls",
+          fullTitle: "Stack Bowls (Zero-Shot)",
+          desc: "Centers and lowers one bowl cleanly into the other before release using shared grasp and lower stage modules.",
+          video: "assets/videos/real_stack_bowls.mp4",
+          poster: "assets/videos/real_stack_bowls.jpg",
+          thumb: "assets/videos/thumb_stack_bowls.jpg"
+        },
+        {
+          id: "place_basket",
+          title: "Place in Basket",
+          fullTitle: "Place Object in Basket (Zero-Shot)",
+          desc: "Two-stage bimanual coordination: right arm drops the object into the wooden box, then left arm lifts the box.",
+          video: "assets/videos/real_place_basket.mp4",
+          poster: "assets/videos/real_place_basket.jpg",
+          thumb: "assets/videos/thumb_place_basket.jpg"
+        }
+      ]
+    }
+  ],
+
   benchmarks: {
     robotwin: {
       title: "RoboTwin 2.0 Hard (50 Tasks, 500 Test Episodes)",

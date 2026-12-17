@@ -110,6 +110,56 @@
 
   document.querySelectorAll("video.autoplay-video").forEach((v) => videoAutoObserver.observe(v));
 
+  // ── 3b. Real-World Showcase (Sidebar Selector + Main Stage) ────────────────
+  const realSidebar = document.getElementById("realSidebar");
+  const realStageVideo = document.getElementById("realStageVideo");
+  const realStageSrc = document.getElementById("realStageSrc");
+  const realStageTitle = document.getElementById("realStageTitle");
+  const realStageDesc = document.getElementById("realStageDesc");
+
+  if (realSidebar && realStageVideo && D.realShowcase) {
+    let activeRealId = D.realShowcase[0].items[0].id;
+
+    function selectRealTask(item, autoplay) {
+      activeRealId = item.id;
+      realSidebar.querySelectorAll(".real-thumb-card").forEach((el) => {
+        el.classList.toggle("active", el.dataset.id === activeRealId);
+      });
+      realStageVideo.poster = item.poster;
+      realStageSrc.src = item.video;
+      realStageVideo.load();
+      if (autoplay) {
+        realStageVideo.play().catch(() => {});
+      }
+      if (realStageTitle) realStageTitle.textContent = item.fullTitle;
+      if (realStageDesc) realStageDesc.textContent = item.desc;
+    }
+
+    D.realShowcase.forEach((grp) => {
+      const grpEl = document.createElement("div");
+      grpEl.className = "real-group";
+      grpEl.innerHTML = `<div class="real-group-title">${grp.group}</div>`;
+      const grid = document.createElement("div");
+      grid.className = "real-thumb-grid";
+
+      grp.items.forEach((item) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "real-thumb-card" + (item.id === activeRealId ? " active" : "");
+        btn.dataset.id = item.id;
+        btn.innerHTML = `
+          <img class="real-thumb-img" src="${item.thumb}" alt="${item.title}" loading="lazy" />
+          <span class="real-thumb-label">${item.title}</span>
+        `;
+        btn.addEventListener("click", () => selectRealTask(item, true));
+        grid.appendChild(btn);
+      });
+
+      grpEl.appendChild(grid);
+      realSidebar.appendChild(grpEl);
+    });
+  }
+
   // ── 5. Benchmark & Zero-Shot Switcher ──────────────────────────────────────
   const benchTabs = document.getElementById("benchTabs");
   const benchTitle = document.getElementById("benchTitle");
