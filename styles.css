@@ -1020,6 +1020,7 @@ code {
 }
 
 @media (max-width: 860px) {
+  .affiliation-break { display: none; }
   .section { padding-top: 84px; }
   .real-showcase,
   .two-col-charts,
