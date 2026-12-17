@@ -371,49 +371,64 @@ window.ARISE_DATA = {
 
   realShowcase: [
     {
-      id: "hang_mug",
-      title: "Hang Mug",
-      fullTitle: "Hang Mug on Rack",
-      desc: "Grasp the upright mug, align the handle with the rack peg using active wrist-camera feedback, and hang it securely.",
-      video: "assets/videos/real_hang_mug.mp4",
-      poster: "assets/videos/real_hang_mug.jpg",
-      thumb: "assets/videos/thumb_hang_mug.jpg"
+      group: "Pick & Place",
+      items: [
+        {
+          id: "stack_bowls",
+          title: "Stack Bowls",
+          fullTitle: "Stack Bowls",
+          desc: "Pick up the pink bowl, center it above the green bowl, and lower it steadily until seated inside.",
+          video: "assets/videos/real_stack_bowls.mp4",
+          poster: "assets/videos/real_stack_bowls.jpg",
+          thumb: "assets/videos/thumb_stack_bowls.jpg"
+        },
+        {
+          id: "place_basket",
+          title: "Place in Basket",
+          fullTitle: "Place Object in Basket",
+          desc: "Place the tabletop object into the wooden basket with the right arm, then lift the basket with the left arm.",
+          video: "assets/videos/real_place_basket.mp4",
+          poster: "assets/videos/real_place_basket.jpg",
+          thumb: "assets/videos/thumb_place_basket.jpg"
+        }
+      ]
     },
     {
-      id: "fold_clothes",
-      title: "Fold Clothes",
-      fullTitle: "Fold Clothes",
-      desc: "Grasp opposing garment edges with both arms, fold symmetrically across the midline, and verify each stage before release.",
-      video: "assets/videos/real_fold_clothes.mp4",
-      poster: "assets/videos/real_fold_clothes.jpg",
-      thumb: "assets/videos/thumb_fold_clothes.jpg"
+      group: "Deformable & Fluid",
+      items: [
+        {
+          id: "fold_clothes",
+          title: "Fold Clothes",
+          fullTitle: "Fold Clothes",
+          desc: "Grasp opposing garment edges with both arms, fold symmetrically across the midline, and verify each stage before release.",
+          video: "assets/videos/real_fold_clothes.mp4",
+          poster: "assets/videos/real_fold_clothes.jpg",
+          thumb: "assets/videos/thumb_fold_clothes.jpg"
+        },
+        {
+          id: "pour_sand",
+          title: "Pour Sand",
+          fullTitle: "Pour Granular Sand",
+          desc: "Lift the bowl over the target plate, tilt smoothly to pour out the granular sand, and place the bowl back down.",
+          video: "assets/videos/real_pour_sand.mp4",
+          poster: "assets/videos/real_pour_sand.jpg",
+          thumb: "assets/videos/thumb_pour_sand.jpg"
+        }
+      ]
     },
     {
-      id: "stack_bowls",
-      title: "Stack Bowls",
-      fullTitle: "Stack Bowls",
-      desc: "Pick up the pink bowl, center it above the green bowl, and lower it steadily until seated inside.",
-      video: "assets/videos/real_stack_bowls.mp4",
-      poster: "assets/videos/real_stack_bowls.jpg",
-      thumb: "assets/videos/thumb_stack_bowls.jpg"
-    },
-    {
-      id: "pour_sand",
-      title: "Pour Sand",
-      fullTitle: "Pour Granular Sand",
-      desc: "Lift the bowl over the target plate, tilt smoothly to pour out the granular sand, and place the bowl back down.",
-      video: "assets/videos/real_pour_sand.mp4",
-      poster: "assets/videos/real_pour_sand.jpg",
-      thumb: "assets/videos/thumb_pour_sand.jpg"
-    },
-    {
-      id: "place_basket",
-      title: "Place in Basket",
-      fullTitle: "Place Object in Basket",
-      desc: "Place the tabletop object into the wooden basket with the right arm, then lift the basket with the left arm.",
-      video: "assets/videos/real_place_basket.mp4",
-      poster: "assets/videos/real_place_basket.jpg",
-      thumb: "assets/videos/thumb_place_basket.jpg"
+      group: "Precision & Spatial",
+      items: [
+        {
+          id: "hang_mug",
+          title: "Hang Mug",
+          fullTitle: "Hang Mug on Rack",
+          desc: "Grasp the upright mug, align the handle with the rack peg using active wrist-camera feedback, and hang it securely.",
+          video: "assets/videos/real_hang_mug.mp4",
+          poster: "assets/videos/real_hang_mug.jpg",
+          thumb: "assets/videos/thumb_hang_mug.jpg"
+        }
+      ]
     }
   ],
 
