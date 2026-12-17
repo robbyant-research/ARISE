@@ -411,12 +411,12 @@ code {
   color: var(--ink);
 }
 
-/* ── Real-World Showcase (LingBot-VA Sidebar + Main Stage Layout) ── */
+/* ── Real-World Showcase (Dynamic 4 + 1 Layout) ── */
 .real-showcase {
   max-width: 1020px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: 280px 1fr;
+  grid-template-columns: 320px 1fr;
   gap: 28px;
   align-items: start;
 }
@@ -424,65 +424,60 @@ code {
 .real-sidebar {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 12px;
 }
 
 .real-group-title {
   font-family: var(--font-display);
-  font-size: 0.9rem;
+  font-size: 0.86rem;
   font-weight: 600;
-  color: var(--ink);
-  margin: 0 0 9px 2px;
+  color: var(--muted);
+  margin: 0 0 2px 2px;
 }
 
 .real-thumb-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
+  gap: 12px;
 }
 
 .real-thumb-card {
   display: flex;
   flex-direction: column;
   padding: 0;
-  border-radius: 11px;
+  border-radius: 12px;
   overflow: hidden;
   border: 1.5px solid var(--border);
   background: #fff;
   text-align: center;
-  transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.14s ease;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.15s ease;
 }
 
 .real-thumb-card:hover {
-  border-color: var(--border-strong);
-  transform: translateY(-1px);
-}
-
-.real-thumb-card.active {
   border-color: var(--teal);
-  box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.14);
+  box-shadow: 0 4px 12px rgba(15, 118, 110, 0.1);
+  transform: translateY(-2px);
 }
 
 .real-thumb-img {
   width: 100%;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 16 / 10;
   object-fit: cover;
   background: #0f172a;
 }
 
 .real-thumb-label {
-  padding: 6px 6px 7px;
-  font-size: 0.76rem;
-  font-weight: 500;
-  color: var(--body);
+  padding: 8px 6px 9px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-.real-thumb-card.active .real-thumb-label {
+.real-thumb-card:hover .real-thumb-label {
   color: var(--teal);
-  font-weight: 600;
 }
 
 .real-stage-frame {
