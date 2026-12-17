@@ -23,7 +23,7 @@
       <nav class="nav-links" id="navLinks">
         <a href="#overview">Overview</a>
         <a href="#results">Results</a>
-        <a href="#real-world">Real World</a>
+        <a href="#real-world">Real-World Demos</a>
         <a href="#bibtex">BibTeX</a>
       </nav>
     </div>
@@ -40,12 +40,12 @@
 
         <div class="authors">
           <span class="author-item"><a href="https://wrioste.github.io/" target="_blank" rel="noopener">Mu Huang</a><sup>1,2</sup>,</span>
-          <span class="author-item">Yubin Hu<sup>2,&dagger;</sup>,</span>
-          <span class="author-item">Liangjun Xing<sup>2</sup>,</span>
+          <span class="author-item"><a href="https://scholar.google.com/citations?user=swN2J1QAAAAJ&amp;hl=en" target="_blank" rel="noopener">Yubin Hu</a><sup>2,&dagger;</sup>,</span>
+          <span class="author-item"><a href="https://bb0928.github.io/" target="_blank" rel="noopener">Liangjun Xing</a><sup>2</sup>,</span>
           <span class="author-item"><a href="https://cskrren.github.io/" target="_blank" rel="noopener">Kerui Ren</a><sup>3</sup>,</span>
-          <span class="author-item">Tao Lu<sup>4</sup>,</span>
-          <span class="author-item">Bo Dai<sup>5,&dagger;</sup>,</span>
-          <span class="author-item">Yinghao Xu<sup>6,2</sup></span>
+          <span class="author-item"><a href="https://inspirelt.github.io/" target="_blank" rel="noopener">Tao Lu</a><sup>4</sup>,</span>
+          <span class="author-item"><a href="https://daibo.info/" target="_blank" rel="noopener">Bo Dai</a><sup>5,&dagger;</sup>,</span>
+          <span class="author-item"><a href="https://justimyhxu.github.io/" target="_blank" rel="noopener">Yinghao Xu</a><sup>6,2</sup></span>
         </div>
 
         <div class="affiliations">
@@ -59,7 +59,7 @@
         </div>
 
         <div class="hero-actions">
-          <a href="#overview" class="btn btn-primary" title="arXiv paper coming soon">
+          <a href="https://arxiv.org/abs/2612.24235" target="_blank" rel="noopener" class="btn btn-primary" title="Read the paper on arXiv">
             <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
               <polyline points="14 2 14 8 20 8"/>
@@ -68,7 +68,7 @@
             </svg>
             <span>Paper</span>
           </a>
-          <a href="https://github.com/robbyant-research/ARISE" target="_blank" rel="noopener" class="btn" title="Code release coming soon">
+          <a href="https://github.com/Wrioste/ARISE" target="_blank" rel="noopener" class="btn" title="View the ARISE repository on GitHub">
             <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/>
             </svg>
@@ -107,10 +107,13 @@
 
       <div class="abstract-prose">
         <p>
-          Recent agentic manipulation systems pair pretrained robot policies with vision-language models (VLMs) for high-level planning and failure recovery. However, execution remains bottlenecked by imprecise action proposals that trigger irreversible failures beyond post-hoc intervention.
+          Once a robot releases a mug, it may be too late to correct a misalignment between the handle and the peg. <strong>ARISE</strong> (Action Rehearsal with Iterative Stage-wise Evolution) lets robots check and refine their motions before execution.
         </p>
         <p>
-          We introduce <strong>ARISE</strong> (<em>Action Rehearsal with Iterative Stage-wise Evolution</em>), in which a VLM inspects each proposed 3D tool-center-point (TCP) trajectory before execution. Using multi-view images and on-demand 3D point queries, the VLM anticipates physical consequences and decides whether to <strong>continue</strong> unchanged or <strong>edit</strong> the chunk. Rehearsal is guided by a compact <strong>stage-structured skill tree</strong> that shares reusable physical stage modules across tasks and evolves offline from logged rollouts via failure attribution, consolidation, and selective gating.
+          <strong>Action rehearsal.</strong> A vision-language model (VLM) rehearses each proposed tool-center-point (TCP) trajectory using multi-view images and on-demand 3D point queries. It uses spatial and physical reasoning to decide whether to execute the trajectory as proposed or revise it.
+        </p>
+        <p>
+          <strong>Skill evolution.</strong> A stage-structured skill tree tells the VLM what to check, how to revise a motion, and when to move on. Through offline recursive self-improvement (RSI), ARISE traces failures in logged rollouts to the stages that caused them, consolidates recurring corrections into shared modules, and validates updates on selected tasks.
         </p>
       </div>
 
@@ -122,7 +125,7 @@
           loading="lazy"
         />
         <figcaption>
-          <strong>Figure 1.</strong> ARISE organizes reusable stage modules in a three-tier skill tree evolved offline from logged rollouts <strong>(a)</strong>, previews and revises proposed 3D action chunks before execution <strong>(b)</strong>, and transfers zero-shot across datasets, unseen policies, and real dual-arm robots <strong>(c)</strong>.
+          <em>Figure 1.</em> (a) ARISE evolves a skill tree offline from logged rollouts. (b) At execution time, the VLM uses stage-specific rules to rehearse each proposed motion. (c) Skills transfer zero-shot to an unseen policy and a real dual-arm robot.
         </figcaption>
       </figure>
     </div>
@@ -134,56 +137,85 @@
       <div class="section-head">
         <h2 class="section-title">Simulation Results</h2>
         <p class="section-desc">
-          Quantitative evaluation across 92 simulated tasks (920 disjoint test episodes), zero-shot cross-policy transfer, and component ablations.
+          With both policies frozen, ARISE raises success rates from <strong>76.8% to 94.2%</strong> for π₀.₅ on RoboTwin 2.0 Hard and from <strong>24.0% to 58.1%</strong> for InternW0-Δ on RoboDojo.
         </p>
+        <p class="result-note"><em>Evaluation protocol.</em> We evaluate 92 tasks using 10 held-out test seeds per task (920 episodes in total).</p>
       </div>
 
-      <!-- Block A: Benchmark & Zero-Shot Switcher -->
+      <!-- Block A: Benchmark Switcher -->
       <div class="result-block">
         <div class="tabs-center">
           <div class="pill-tabs" id="benchTabs">
             <button class="pill-tab active" data-bench="robotwin">RoboTwin 2.0 Hard</button>
             <button class="pill-tab" data-bench="robodojo">RoboDojo</button>
-            <button class="pill-tab" data-bench="zeroshot">Zero-Shot Transfer</button>
           </div>
         </div>
 
-        <div class="bench-stage" id="benchStage">
-          <div class="bench-stage-head">
-            <h3 id="benchTitle"></h3>
-            <span id="benchSub" class="bench-sub"></span>
+        <div class="bench-stage" id="benchStage" aria-live="polite">
+          <div class="bench-main">
+            <div class="bench-stage-head">
+              <h3 id="benchTitle"></h3>
+              <span id="benchSub" class="bench-sub"></span>
+            </div>
+            <div id="benchContent"></div>
           </div>
-          <div id="benchContent"></div>
+
+          <div class="zs-panel">
+            <h3>Zero-Shot Policy Transfer</h3>
+            <div class="zs-flow">
+              <span class="zs-node">π₀.₅ Skill Tree</span>
+              <span class="zs-arrow">→</span>
+              <span class="zs-node target">LingBot-VLA2</span>
+            </div>
+            <div class="zs-compare">
+              <div>
+                <div>Frozen Policy</div>
+                <div class="zs-num">92.8%</div>
+                <div>7.2% failure rate</div>
+              </div>
+              <span class="zs-arrow">↗</span>
+              <div class="zs-result">
+                <div><strong>+ ARISE</strong> (Zero-Shot)</div>
+                <div class="zs-num">96.0%</div>
+                <div>4.0% failure rate</div>
+              </div>
+            </div>
+            <p class="zs-foot">
+              On RoboTwin 2.0 Hard, the skill tree evolved with π₀.₅ raises LingBot-VLA2’s success rate from <strong>92.8% to 96.0%</strong> without rule edits or further evolution.
+            </p>
+          </div>
         </div>
       </div>
 
       <!-- Block B: Iterative Skill Evolution & Compactness -->
       <div class="result-block">
         <div class="sub-head">
-          <h3>Iterative Skill Evolution (T₁ → T₃)</h3>
-          <p>Offline evolution improves test success monotonically while keeping memory compact across 92 tasks.</p>
+          <h3>Iterative Skill Evolution</h3>
+          <p>Success rates improve at every iteration. From T₁ to T₃, ARISE gains <strong>7.0 percentage points</strong> on RoboTwin 2.0 Hard and <strong>11.4 points</strong> on RoboDojo.</p>
         </div>
 
         <div class="two-col-charts">
           <div class="chart-card" id="evoChartRT"></div>
           <div class="chart-card" id="evoChartRD"></div>
         </div>
+      </div>
 
+      <div class="result-block">
+        <div class="sub-head">
+          <h3>Skill Tree Compactness</h3>
+          <p>Across 92 tasks, the skill tree uses <strong>58% fewer words</strong> than equivalent flat per-task prompts. Its 18 shared stage modules account for just <strong>4.6%</strong> of stored words yet provide <strong>60.2%</strong> of the guidance retrieved per task.</p>
+        </div>
         <div class="compact-strip">
-          <div class="compact-head">
-            <span>Skill Tree Compactness (92 Tasks)</span>
-            <strong>2.4× smaller · 18 shared modules provide 60.2% of per-task guidance</strong>
-          </div>
           <div class="compact-bars">
             <div class="cbar-row">
-              <span class="cbar-label">Flat Prompts</span>
+              <span class="cbar-label">Flat per-task prompts</span>
               <div class="cbar-track"><div class="cbar-fill muted" style="width: 100%;"></div></div>
-              <span class="cbar-val">177.5k words</span>
+              <span class="cbar-val">177,463 words</span>
             </div>
             <div class="cbar-row">
-              <span class="cbar-label teal">ARISE Tree</span>
+              <span class="cbar-label teal">ARISE skill tree</span>
               <div class="cbar-track"><div class="cbar-fill teal" style="width: 41.7%;"></div></div>
-              <span class="cbar-val teal">74.0k words</span>
+              <span class="cbar-val teal">74,040 words</span>
             </div>
           </div>
         </div>
@@ -193,35 +225,37 @@
       <div class="result-block">
         <div class="sub-head">
           <h3>Component Ablations</h3>
-          <p>Both pre-execution rehearsal and frozen VLA proposals are essential for accuracy and execution efficiency.</p>
+          <p>On a 10-task subset of RoboTwin 2.0 Hard, removing rehearsal drops the success rate from <strong>90% to 75%</strong>, increases joint travel by <strong>59%</strong>, and requires <strong>50% more VLM decisions</strong>.</p>
+          <p class="result-note">100 episodes per variant · Changes relative to full ARISE</p>
         </div>
 
         <div class="two-col-charts">
           <div class="chart-card">
-            <div class="chart-card-title">Motion Efficiency vs. Success</div>
+            <div class="chart-card-title">Success Rate vs. Joint Travel</div>
             <div id="paretoPathSvg"></div>
           </div>
           <div class="chart-card">
-            <div class="chart-card-title">Reasoning Efficiency vs. Success</div>
+            <div class="chart-card-title">Success Rate vs. VLM Decisions</div>
             <div id="paretoTurnsSvg"></div>
           </div>
         </div>
 
+        <div class="abl-legend" id="ablLegend"></div>
         <div class="abl-summary-row">
           <div class="abl-summary crimson">
-            <span class="abl-summary-name">w/o Rehearsal</span>
+            <span class="abl-summary-name">Without rehearsal</span>
             <div class="abl-summary-metrics">
-              <span><strong>-15.0 pp</strong> Success</span>
-              <span><strong>+59%</strong> Joint Path</span>
-              <span><strong>+50%</strong> VLM Turns</span>
+              <span><strong>−15 pp</strong> success rate</span>
+              <span><strong>+59%</strong> joint travel</span>
+              <span><strong>+50%</strong> VLM decisions</span>
             </div>
           </div>
           <div class="abl-summary indigo">
-            <span class="abl-summary-name">w/o VLA</span>
+            <span class="abl-summary-name">Without VLA proposals</span>
             <div class="abl-summary-metrics">
-              <span><strong>-12.0 pp</strong> Success</span>
-              <span><strong>+59%</strong> Joint Path</span>
-              <span><strong>+40%</strong> VLM Turns</span>
+              <span><strong>−12 pp</strong> success rate</span>
+              <span><strong>+59%</strong> joint travel</span>
+              <span><strong>+40%</strong> VLM decisions</span>
             </div>
           </div>
         </div>
@@ -229,14 +263,16 @@
     </div>
   </section>
 
-  <!-- Section 3: Real-World Demonstrations (LingBot-VA Sidebar + Stage Layout) -->
+  <!-- Section 3: Real-World Demonstrations -->
   <section class="section" id="real-world">
     <div class="container">
       <div class="section-head">
         <h2 class="section-title">Real-World Demonstrations</h2>
-        <p class="section-desc">
-          The simulation-evolved skill tree transfers zero-shot to a physical dual-arm Franka FR3 without real-world tuning, achieving <strong>10/10</strong> across <em>Hang Mug</em> (5/5) and <em>Fold Clothes</em> (5/5) vs. <strong>3/10</strong> direct VLM control.
-        </p>
+      </div>
+
+      <div class="sub-head">
+        <h3>Zero-Shot Sim-to-Real Transfer</h3>
+        <p>On a dual-arm Franka FR3 setup, we evaluate <strong>Hang a Mug</strong> and <strong>Fold Clothes</strong> with skills transferred unchanged from simulation. Using identical tools and skills, GPT-6.2 Astra succeeds in <strong>10/10 trials when rehearsing its own actions</strong> versus <strong>3/10 under direct control</strong>.</p>
       </div>
 
       <div class="real-showcase">
@@ -248,9 +284,9 @@
               <source id="realStageSrc" src="assets/videos/real_hang_mug.mp4" type="video/mp4" />
             </video>
           </div>
-          <div class="real-stage-caption">
-            <strong id="realStageTitle">Hang Mug on Rack</strong>
-            <span id="realStageDesc">Grasp the upright mug, align the handle with the rack peg using active wrist-camera feedback, and hang it securely.</span>
+          <div class="real-stage-caption" aria-live="polite">
+            <strong id="realStageTitle">Hang a Mug</strong>
+            <span id="realStageDesc">ARISE actively repositions the wrist camera to verify that the peg passes through the mug handle before releasing the mug.</span>
           </div>
         </div>
       </div>
@@ -272,7 +308,8 @@
 
   <footer class="footer">
     <div class="container">
-      <p>Supported by the Ant Group Research Intern Program. We thank Linning Xu and Lihan Jiang for helpful discussions.</p>
+      <h2>Acknowledgments</h2>
+      <p>This work was supported by the Ant Group Research Intern Program. We thank Linning Xu and Lihan Jiang for helpful discussions.</p>
       <p class="footer-sub">ARISE · Robbyant Research</p>
     </div>
   </footer>

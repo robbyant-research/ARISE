@@ -110,7 +110,7 @@
 
   document.querySelectorAll("video.autoplay-video").forEach((v) => videoAutoObserver.observe(v));
 
-  // ── 3b. Real-World Showcase (3-Group Sidebar + Main Stage) ─────────────────
+  // ── 3b. Real-World Showcase (Grouped Sidebar + Main Stage) ─────────────────
   const realSidebar = document.getElementById("realSidebar");
   const realStageVideo = document.getElementById("realStageVideo");
   const realStageSrc = document.getElementById("realStageSrc");
@@ -131,14 +131,14 @@
       if (autoplay) {
         realStageVideo.play().catch(() => {});
       }
-      if (realStageTitle) realStageTitle.textContent = item.fullTitle;
+      if (realStageTitle) realStageTitle.textContent = item.title;
       if (realStageDesc) realStageDesc.textContent = item.desc;
     }
 
     D.realShowcase.forEach((grp) => {
       const grpEl = document.createElement("div");
       grpEl.className = "real-group";
-      grpEl.innerHTML = `<div class="real-group-title">${grp.group}</div>`;
+      if (grp.group) grpEl.innerHTML = `<h3 class="real-group-title">${grp.group}</h3>`;
       const grid = document.createElement("div");
       grid.className = "real-thumb-grid";
 
@@ -160,52 +160,33 @@
     });
   }
 
-  // ── 5. Benchmark & Zero-Shot Switcher ──────────────────────────────────────
+  // ── 5. Benchmark Switcher ──────────────────────────────────────
   const benchTabs = document.getElementById("benchTabs");
+  const benchStage = document.getElementById("benchStage");
   const benchTitle = document.getElementById("benchTitle");
   const benchSub = document.getElementById("benchSub");
   const benchContent = document.getElementById("benchContent");
 
   function renderBenchmark(key) {
-    if (key === "zeroshot") {
-      benchTitle.textContent = "Zero-Shot Cross-Policy Transfer (50 RoboTwin 2.0 Hard Tasks)";
-      benchSub.innerHTML = `<span style="color:#0F766E;">Unseen LingBot-VLA2</span>`;
-      benchContent.innerHTML = `
-        <div class="zs-panel">
-          <div class="zs-flow">
-            <div class="zs-node">π₀.₅ Skill Tree</div>
-            <span style="color:#0F766E; font-weight:700; font-size:1.2rem;">→</span>
-            <div class="zs-node target">LingBot-VLA2</div>
-          </div>
-          <div class="zs-compare">
-            <div>
-              <div style="font-size:0.86rem; color:#64748b; margin-bottom:6px;">Frozen Policy</div>
-              <div class="zs-num muted">92.8%</div>
-              <div class="zs-meta">7.2% failure rate</div>
-            </div>
-            <div style="font-size:1.8rem; color:#0F766E; font-weight:700;">↗</div>
-            <div>
-              <div style="font-size:0.86rem; color:#0F766E; margin-bottom:6px;"><strong>+ ARISE</strong> (Zero-Shot)</div>
-              <div class="zs-num teal">96.0%</div>
-              <div class="zs-meta" style="color:#0F766E;">4.0% failure rate</div>
-            </div>
-          </div>
-          <div class="zs-foot">
-            <strong>-44.4% failure rate reduction</strong> across 500 test episodes without modifying a single word of the π₀.₅ skill tree.
-          </div>
-        </div>
-      `;
-      return;
-    }
-
+    const isRoboTwin = key === "robotwin";
+    benchStage.classList.toggle("with-transfer", isRoboTwin);
     const b = D.benchmarks[key];
     benchTitle.textContent = b.title;
     benchSub.innerHTML = `<span style="color:${b.accent};">${b.subtitle}</span>`;
 
-    const W = 680, H = 268;
-    const pl = 44, pr = 18, pt = 44, pb = 42;
+    const W = isRoboTwin ? 490 : 680;
+    const H = isRoboTwin ? 292 : 284;
+    const pl = 44, pr = 18, pt = 44, pb = 58;
     const pw = W - pl - pr, ph = H - pt - pb;
     const yOf = (v) => pt + ph * (1 - (v - b.yMin) / (b.yMax - b.yMin));
+
+    // Keep full method names readable on narrow screens.
+    const barColor = (it) => it.ours ? b.accent : it.base ? "#94a3b8" : "#cbd5e1";
+    const mobileBars = b.items.map((it) => `
+      <div class="bench-row">
+        <span>${it.name}</span><strong>${it.success.toFixed(1)}%</strong>
+        <div class="cbar-track"><div class="cbar-fill" style="width:${it.success}%;background:${barColor(it)}"></div></div>
+      </div>`).join("");
 
     let grid = "";
     b.ticks.forEach((tv) => {
@@ -221,15 +202,17 @@
 
     let bars = "";
     const centers = [];
+    const wrapAt = isRoboTwin ? / (Astra|VLA|\(base\)|\+ ARISE)$/ : / (R2SI|\+ ARISE)$/;
     b.items.forEach((it, i) => {
       const cx = pl + slotW * (i + 0.5);
       centers.push(cx);
       const topY = yOf(it.success);
       const bh = Math.max(4, H - pb - topY);
-      const fill = it.ours ? b.accent : it.base ? "#94a3b8" : "#cbd5e1";
+      const fill = barColor(it);
       bars += `<rect x="${cx - barW / 2}" y="${topY}" width="${barW}" height="${bh}" rx="6" fill="${fill}" />`;
       bars += `<text x="${cx}" y="${topY - 8}" text-anchor="middle" font-size="${it.ours ? 13.5 : 12}" font-weight="${it.ours ? 800 : 600}" fill="${it.ours ? b.accent : "#334155"}">${it.success.toFixed(1)}%</text>`;
-      bars += `<text x="${cx}" y="${H - pb + 22}" text-anchor="middle" font-size="12" font-weight="${it.ours ? 700 : 500}" fill="${it.ours ? b.accent : "#475569"}">${it.short}</text>`;
+      const label = it.name.replace(wrapAt, `<tspan x="${cx}" dy="16">$1</tspan>`);
+      bars += `<text x="${cx}" y="${H - pb + 22}" text-anchor="middle" font-size="12" font-weight="${it.ours ? 700 : 500}" fill="${it.ours ? b.accent : "#475569"}">${label}</text>`;
     });
 
     const baseY = yOf(b.items[b.baseIdx].success);
@@ -243,7 +226,11 @@
       <text x="${oursCx}" y="${Math.max(4, oursTopY - 48) + 15}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">${b.gainLabel}</text>
     `;
 
-    benchContent.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%">${grid}${bars}${refLine}</svg>`;
+    benchContent.innerHTML = `
+      <svg class="bench-chart" viewBox="0 0 ${W} ${H}" width="100%">${grid}${bars}${refLine}</svg>
+      <div class="bench-mobile">${mobileBars}</div>
+      ${b.note ? `<p class="result-note">${b.note}</p>` : ""}
+    `;
   }
 
   benchTabs.querySelectorAll(".pill-tab").forEach((btn) => {
@@ -289,7 +276,7 @@
     });
 
     el.innerHTML = `
-      <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:8px;">
+      <div class="curve-head">
         <span class="chart-card-title" style="margin:0;">${title}</span>
         <span style="font-size:0.8rem; font-weight:700; color:${color};">${badge}</span>
       </div>
@@ -306,7 +293,7 @@
   renderEvoCurve(
     "evoChartRT",
     "RoboTwin 2.0 Hard (π₀.₅)",
-    "+17.4 pp",
+    "+17.4 pp vs. base",
     D.evolution.robotwin,
     "#A31F34",
     68, 102, [70, 80, 90, 100]
@@ -314,13 +301,18 @@
   renderEvoCurve(
     "evoChartRD",
     "RoboDojo (InternW0-Δ)",
-    "+34.1 pp",
+    "+34.1 pp vs. base",
     D.evolution.robodojo,
     "#0F766E",
     16, 68, [20, 35, 50, 65]
   );
 
   // ── 7. 2D Pareto Efficiency Frontier SVGs (Table 2) ────────────────────────
+  const variants = Object.fromEntries(D.ablations.map((item) => [item.id, item]));
+  document.getElementById("ablLegend").innerHTML = ["full", "reh", "vla", "skill", "locate"]
+    .map((id) => `<span style="--dot:${variants[id].color}">${variants[id].name}</span>`)
+    .join("");
+
   function renderParetoSvg(containerId, kind) {
     const el = document.getElementById(containerId);
     if (!el) return;
@@ -334,7 +326,7 @@
     const yMin = 70.0, yMax = 96.8;
     const xTicks = isPath ? [22, 26, 30, 34, 38] : [8, 10, 12, 14];
     const yTicks = [72, 78, 84, 90];
-    const xLabel = isPath ? "Joint Path (rad)" : "VLM Turns";
+    const xLabel = isPath ? "Joint Travel per Episode (rad)" : "VLM Decisions per Episode";
 
     const xOf = (v) => pl + pw * ((v - xMin) / (xMax - xMin));
     const yOf = (v) => pt + ph * (1 - (v - yMin) / (yMax - yMin));
@@ -345,7 +337,7 @@
     const optY = yOf(yMax - 0.3);
     const optH = ph * 0.33;
     svg += `<rect x="${optX}" y="${optY}" width="${optW}" height="${optH}" rx="8" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1.3" stroke-dasharray="4,3" />`;
-    svg += `<text x="${optX + 8}" y="${optY + 16}" font-size="11" font-weight="700" fill="#0f766e">↖ Pareto Optimal</text>`;
+    svg += `<text x="${optX + 8}" y="${optY + 16}" font-size="11" font-weight="700" fill="#0f766e">↖ Better</text>`;
 
     yTicks.forEach((tv) => {
       const y = yOf(tv);
@@ -360,7 +352,7 @@
     svg += `<line x1="${pl}" y1="${pt}" x2="${pl}" y2="${H - pb}" stroke="#cbd5e1" stroke-width="1.4" />`;
     svg += `<line x1="${pl}" y1="${H - pb}" x2="${W - pr}" y2="${H - pb}" stroke="#cbd5e1" stroke-width="1.4" />`;
     svg += `<text x="${pl + pw / 2}" y="${H - 6}" text-anchor="middle" font-size="12" font-weight="600" fill="#334155">${xLabel}</text>`;
-    svg += `<text x="14" y="${pt + ph / 2}" text-anchor="middle" font-size="12" font-weight="600" fill="#334155" transform="rotate(-90 14 ${pt + ph / 2})">Success (%)</text>`;
+    svg += `<text x="14" y="${pt + ph / 2}" text-anchor="middle" font-size="12" font-weight="600" fill="#334155" transform="rotate(-90 14 ${pt + ph / 2})">Success Rate (%)</text>`;
 
     const rx0 = xOf(isPath ? 35.0 : 12.1), rx1 = xOf(isPath ? 38.1 : 13.6);
     const ry0 = yOf(isPath ? 79.7 : 79.4), ry1 = yOf(isPath ? 73.2 : 74.15);
@@ -378,9 +370,7 @@
       </defs>
     ` + svg;
 
-    const pFull = D.ablations[0];
-    const pVla = D.ablations[2];
-    const pReh = D.ablations[3];
+    const { full: pFull, vla: pVla, reh: pReh } = variants;
     const ax0 = xOf(isPath ? pFull.path : pFull.turns), ay0 = yOf(pFull.success);
 
     function drawArc(target, arch, col, markerId) {
@@ -408,7 +398,7 @@
           skill:  [xOf(9.72),      yOf(80.3), "end"],
           vla:    [xOf(11.95),     yOf(78.2), "end"],
           reh:    [xOf(11.95),     yOf(75.0), "end"],
-          locate: [xOf(12.6),      yOf(71.5), "end"],
+          locate: [xOf(13.9),      yOf(71.5), "end"],
         };
 
     D.ablations.forEach((a) => {
@@ -418,12 +408,12 @@
       if (a.role === "ours") {
         svg += `<circle cx="${cx}" cy="${cy}" r="12" fill="#ccfbf1" />`;
       }
-      svg += `<g><title>${a.name}: ${a.success.toFixed(1)}% success, ${a.path} rad path, ${a.turns} turns</title>`;
+      svg += `<g><title>${a.name}: ${a.success.toFixed(1)}% success, ${a.path} rad joint travel, ${a.turns} VLM decisions</title>`;
       svg += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${a.color}" stroke="#ffffff" stroke-width="2" />`;
       const [lx, ly, anchor] = labelPos[a.id];
       const fw = a.role === "other" ? 500 : 700;
       const fs = a.role === "ours" ? 12 : a.role === "other" ? 10.5 : 11.2;
-      svg += `<text x="${lx}" y="${ly + 3.5}" text-anchor="${anchor}" font-size="${fs}" font-weight="${fw}" fill="${a.role === "other" ? "#64748b" : a.color}">${a.short}</text>`;
+      svg += `<text x="${lx}" y="${ly + 3.5}" text-anchor="${anchor}" font-size="${fs}" font-weight="${fw}" fill="${a.role === "other" ? "#64748b" : a.color}">${a.short || a.name}</text>`;
       svg += `</g>`;
     });
 

@@ -6,8 +6,8 @@ window.ARISE_DATA = {
     { id: "overview",   num: "01", label: "Overview",              time: 0.0,  end: 31.3 },
     { id: "rehearsal",  num: "02", label: "Action Rehearsal",      time: 33.3, end: 67.2 },
     { id: "simulation", num: "03", label: "Simulation",            time: 69.2, end: 79.5 },
-    { id: "results",    num: "04", label: "Benchmarks & Ablation", time: 81.5, end: 94.6 },
-    { id: "realworld",  num: "05", label: "Real-World Zero-Shot",  time: 96.6, end: 113.8 }
+    { id: "results",    num: "04", label: "Benchmarks & Ablations", time: 81.5, end: 94.6 },
+    { id: "realworld",  num: "05", label: "Sim-to-Real Transfer",  time: 96.6, end: 113.8 }
   ],
 
   walkthrough: {
@@ -376,17 +376,15 @@ window.ARISE_DATA = {
         {
           id: "stack_bowls",
           title: "Stack Bowls",
-          fullTitle: "Stack Bowls",
-          desc: "Pick up the pink bowl, center it above the green bowl, and lower it steadily until seated inside.",
+          desc: "ARISE aligns the pink bowl with the center of the green bowl before lowering it into place.",
           video: "assets/videos/real_stack_bowls.mp4",
           poster: "assets/videos/real_stack_bowls.jpg",
           thumb: "assets/videos/thumb_stack_bowls.jpg"
         },
         {
           id: "place_basket",
-          title: "Place in Basket",
-          fullTitle: "Place Object in Basket",
-          desc: "Place the tabletop object into the wooden basket with the right arm, then lift the basket with the left arm.",
+          title: "Place in a Basket",
+          desc: "ARISE coordinates both arms to place the object into the wooden basket with the right arm and lift the basket with the left.",
           video: "assets/videos/real_place_basket.mp4",
           poster: "assets/videos/real_place_basket.jpg",
           thumb: "assets/videos/thumb_place_basket.jpg"
@@ -394,13 +392,12 @@ window.ARISE_DATA = {
       ]
     },
     {
-      group: "Deformable & Fluid",
+      group: "Deformable & Granular",
       items: [
         {
           id: "fold_clothes",
           title: "Fold Clothes",
-          fullTitle: "Fold Clothes",
-          desc: "Grasp opposing garment edges with both arms, fold symmetrically across the midline, and verify each stage before release.",
+          desc: "ARISE verifies the completion of each fold before advancing to the next stage, from folding the sleeves to folding the hem.",
           video: "assets/videos/real_fold_clothes.mp4",
           poster: "assets/videos/real_fold_clothes.jpg",
           thumb: "assets/videos/thumb_fold_clothes.jpg"
@@ -408,8 +405,7 @@ window.ARISE_DATA = {
         {
           id: "pour_sand",
           title: "Pour Sand",
-          fullTitle: "Pour Granular Sand",
-          desc: "Lift the bowl over the target plate, tilt smoothly to pour out the granular sand, and place the bowl back down.",
+          desc: "ARISE positions the bowl above the target plate and controls its tilt to direct the flow of sand onto the plate.",
           video: "assets/videos/real_pour_sand.mp4",
           poster: "assets/videos/real_pour_sand.jpg",
           thumb: "assets/videos/thumb_pour_sand.jpg"
@@ -417,13 +413,12 @@ window.ARISE_DATA = {
       ]
     },
     {
-      group: "Precision & Spatial",
+      group: "Precision Manipulation",
       items: [
         {
           id: "hang_mug",
-          title: "Hang Mug",
-          fullTitle: "Hang Mug on Rack",
-          desc: "Grasp the upright mug, align the handle with the rack peg using active wrist-camera feedback, and hang it securely.",
+          title: "Hang a Mug",
+          desc: "ARISE actively repositions the wrist camera to verify that the peg passes through the mug handle before releasing the mug.",
           video: "assets/videos/real_hang_mug.mp4",
           poster: "assets/videos/real_hang_mug.jpg",
           thumb: "assets/videos/thumb_hang_mug.jpg"
@@ -434,8 +429,8 @@ window.ARISE_DATA = {
 
   benchmarks: {
     robotwin: {
-      title: "RoboTwin 2.0 Hard (50 Tasks, 500 Test Episodes)",
-      subtitle: "π₀.₅ + ARISE",
+      title: "RoboTwin 2.0 Hard",
+      subtitle: "50 tasks · 500 test episodes · Success rate (%)",
       accent: "#A31F34",
       yMin: 65,
       yMax: 104,
@@ -443,16 +438,17 @@ window.ARISE_DATA = {
       baseIdx: 2,
       gainLabel: "+17.4 pp",
       items: [
-        { name: "Spotter",       short: "Spotter",     type: "Agent + VLA", success: 71.8, extra: "7.1 min/ep", ours: false },
-        { name: "GPT-6.2 Astra", short: "GPT-6.2",     type: "VLM",         success: 72.0, extra: "11.8 min/ep", ours: false },
-        { name: "π₀.₅ (Base)",   short: "π₀.₅ (Base)", type: "Frozen VLA",  success: 76.8, extra: "3.1 min/ep", ours: false, base: true },
-        { name: "Harness VLA",   short: "Harness VLA", type: "Agent + VLA", success: 84.6, extra: "8.3 min/ep", ours: false },
-        { name: "π₀.₅ + ARISE",  short: "ARISE",       type: "Agent + VLA", success: 94.2, extra: "6.7 min/ep", ours: true }
+        { name: "Spotter",       type: "Agent + VLA", success: 71.8, extra: "7.1 min/ep", ours: false },
+        { name: "GPT-6.2 Astra", type: "VLM",         success: 72.0, extra: "11.8 min/ep", ours: false },
+        { name: "π₀.₅ (base)",   type: "Frozen VLA",  success: 76.8, extra: "3.1 min/ep", ours: false, base: true },
+        { name: "Harness VLA",   type: "Agent + VLA", success: 84.6, extra: "8.3 min/ep", ours: false },
+        { name: "π₀.₅ + ARISE",  type: "Agent + VLA", success: 94.2, extra: "6.7 min/ep", ours: true }
       ]
     },
     robodojo: {
-      title: "RoboDojo (42 Tasks, 5 Generalization Dimensions)",
-      subtitle: "InternW0-Δ + ARISE",
+      title: "RoboDojo",
+      subtitle: "42 tasks · 420 test episodes · Success rate (%)",
+      note: "We report published results for Spotter, RoboDawn, and WorldScape R2SI. We evaluate InternW0-Δ, GPT-6.2 Astra, and InternW0-Δ + ARISE on the same test seeds.",
       accent: "#0F766E",
       yMin: 15,
       yMax: 70,
@@ -460,12 +456,12 @@ window.ARISE_DATA = {
       baseIdx: 0,
       gainLabel: "+34.1 pp",
       items: [
-        { name: "InternW0-Δ",       short: "InternW0-Δ", type: "Frozen WAM",  success: 24.0, extra: "Score 30.8", ours: false, base: true },
-        { name: "GPT-6.2 Astra",    short: "GPT-6.2",    type: "VLM",         success: 26.2, extra: "Score 34.5", ours: false },
-        { name: "Spotter",          short: "Spotter",    type: "Agent + VLA", success: 36.5, extra: "Score 43.3", ours: false },
-        { name: "WorldScape R²SI",  short: "R²SI",       type: "Agent",       success: 39.4, extra: "Score 46.6", ours: false },
-        { name: "RoboDawn",         short: "RoboDawn",   type: "Agent",       success: 47.2, extra: "Score 54.6", ours: false },
-        { name: "InternW0-Δ + ARISE", short: "ARISE",    type: "Agent + WAM", success: 58.1, extra: "Score 64.6", ours: true }
+        { name: "InternW0-Δ",       type: "Frozen WAM",  success: 24.0, extra: "Score 30.8", ours: false, base: true },
+        { name: "GPT-6.2 Astra",    type: "VLM",         success: 26.2, extra: "Score 34.5", ours: false },
+        { name: "Spotter",          type: "Agent + VLA", success: 36.5, extra: "Score 43.3", ours: false },
+        { name: "WorldScape R2SI",  type: "Agent",       success: 39.4, extra: "Score 46.6", ours: false },
+        { name: "RoboDawn",         type: "Agent",       success: 47.2, extra: "Score 54.6", ours: false },
+        { name: "InternW0-Δ + ARISE", type: "Agent + WAM", success: 58.1, extra: "Score 64.6", ours: true }
       ]
     }
   },
@@ -486,17 +482,20 @@ window.ARISE_DATA = {
   },
 
   ablations: [
-    { id: "full",   name: "ARISE (full)",  short: "ARISE",         success: 90.0, path: 22.9, turns: 8.94,  role: "ours",      color: "#0F766E" },
-    { id: "skill",  name: "w/o Skill",     short: "w/o Skill",     success: 80.0, path: 28.4, turns: 10.03, role: "other",     color: "#94A3B8" },
-    { id: "vla",    name: "w/o VLA",       short: "w/o VLA",       success: 78.0, path: 36.4, turns: 12.55, role: "focus_vla", color: "#4F46E5" },
-    { id: "reh",    name: "w/o Rehearsal", short: "w/o Rehearsal", success: 75.0, path: 36.5, turns: 13.37, role: "focus_reh", color: "#A31F34" },
-    { id: "locate", name: "w/o 3D Locate", short: "w/o 3D",        success: 74.0, path: 27.7, turns: 13.73, role: "other",     color: "#94A3B8" }
+    { id: "full",   name: "Full ARISE", success: 90.0, path: 22.9, turns: 8.94,  role: "ours",      color: "#0F766E" },
+    { id: "skill",  name: "w/o Skill Guidance", short: "w/o Skill", success: 80.0, path: 28.4, turns: 10.03, role: "other",     color: "#94A3B8" },
+    { id: "vla",    name: "w/o VLA", success: 78.0, path: 36.4, turns: 12.55, role: "focus_vla", color: "#4F46E5" },
+    { id: "reh",    name: "w/o Rehearsal", success: 75.0, path: 36.5, turns: 13.37, role: "focus_reh", color: "#A31F34" },
+    { id: "locate", name: "w/o 3D Queries", success: 74.0, path: 27.7, turns: 13.73, role: "other",     color: "#B7791F" }
   ],
 
-  bibtex: `@article{huang2026arise,
-  title={ARISE: Rehearsing Robot Actions with a Self-Evolving Stage-Structured Skill Tree},
-  author={Huang, Mu and Hu, Yubin and Xing, Liangjun and Ren, Kerui and Lu, Tao and Dai, Bo and Xu, Yinghao},
-  journal={arXiv preprint arXiv:2612.XXXXX},
-  year={2026}
+  bibtex: `@misc{huang2026arise,
+  title         = {{ARISE}: Rehearsing Robot Actions with a Self-Evolving Stage-Structured Skill Tree},
+  author        = {Mu Huang and Yubin Hu and Liangjun Xing and Kerui Ren and Tao Lu and Bo Dai and Yinghao Xu},
+  year          = {2026},
+  eprint        = {2612.24235},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.RO},
+  url           = {https://arxiv.org/abs/2612.24235}
 }`
 };
